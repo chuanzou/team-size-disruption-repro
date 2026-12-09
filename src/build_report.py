@@ -62,6 +62,8 @@ def placeholders(metrics: dict) -> Dict[str, str]:
     h1raw = find("H1", label="All papers, raw D")
     h1rho = find("H1", label="Spearman")
     h1c = find("H1c")
+    h1d = find("H1d")
+    h1e = find("H1e")
     h2 = find("H2", "primary")
     h2rho = find("H2", label="Spearman")
     h2life = find("H2", label="All papers, lifetime")
@@ -123,6 +125,13 @@ def placeholders(metrics: dict) -> Dict[str, str]:
         "h1_rho": _f(h1rho["value"], 3, True), "h1_rho_ci": _ci(h1rho, 3), "h1_rho_verdict": h1rho["verdict"],
         "h1c_slope": _f(h1c["value"], 2, True), "h1c_ci": _ci(h1c, 2), "h1c_verdict": h1c["verdict"],
         "h1c_sentence": f"After adding the controls the slope {VERDICT_PHRASE[h1c['verdict']]}.",
+        "h1d_slope": _f(h1d["value"], 2, True), "h1d_ci": _ci(h1d, 2), "h1d_verdict": h1d["verdict"],
+        "h1d_sentence": f"With 10-year citations held fixed the slope {VERDICT_PHRASE[h1d['verdict']]}.",
+        "h1e_slope": _f(h1e["value"], 2, True), "h1e_ci": _ci(h1e, 2), "h1e_verdict": h1e["verdict"],
+        "n_team_truncated": str(m["n_team_size_truncated_main"]),
+        "weight_share_1_to_10": _f(100 * m["weight_share_teams_1_to_10"], 1) + "%",
+        "kish_effective_n": _f(m["kish_effective_n"], 0),
+        "n_checks": str(m["n_checks"]),
         "h2_slope": _f(h2["value"], 3, True), "h2_ci": _ci(h2, 3), "h2_n": str(h2["n"]), "h2_verdict": h2["verdict"],
         "h2_sentence": f"The citation trend {VERDICT_PHRASE[h2['verdict']]}.",
         "h2_pct_per_doubling": _f(100 * (2.718281828 ** h2["value"] - 1), 0, True) + "%",

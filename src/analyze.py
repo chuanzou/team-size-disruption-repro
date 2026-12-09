@@ -70,7 +70,11 @@ def weighted_midrank_percentile(x: np.ndarray, w: np.ndarray) -> np.ndarray:
 
 
 def stratum_weights(df: pd.DataFrame, mask: pd.Series) -> pd.Series:
-    """w = N_h / n_h for the papers in `mask` (N_h stratum population, n_h analysed papers in the stratum)."""
+    """w = N_h / n_h for the papers in `mask` (N_h stratum population, n_h papers of the stratum in `mask`).
+
+    Called once with mask = "complete counts": every complete paper stands for N_h / n_complete,h papers of
+    its stratum, and every analysis subset (e.g. papers with >= 1 citation in the window) keeps that weight.
+    """
     sub = df[mask]
     n_h = sub.groupby("team_bin", observed=True)["focal_id"].transform("count")
     return sub["stratum_population"] / n_h
@@ -83,11 +87,11 @@ def build_works_table() -> pd.DataFrame:
 
     focal_ids = set(focal["focal_id"])
     by_focal: Dict[str, list] = {}
-    for year, rel in zip(citers["publication_year"], citers["rel_refs"]):
+    for cid, year, rel in zip(citers["citer_id"], citers["publication_year"], citers["rel_refs"]):
         rel_set = frozenset(rel)
         yr = None if pd.isna(year) else int(year)
         for r in rel_set & focal_ids:
-            by_focal.setdefault(r, []).append((yr, rel_set))
+            by_focal.setdefault(r, []).append((yr, rel_set, cid))
 
     rows = []
     for p in focal.itertuples(index=False):
@@ -146,13 +150,19 @@ def build_works_table() -> pd.DataFrame:
     df["period"] = np.where(df["publication_year"] <= 2004, "2000-2004", "2005-2010")
     df["is_journal"] = df["source_type"] == "journal"
     has_cit = df["c10"].fillna(0) >= 1
-    df["in_main"] = df["D"].notna() & has_cit  # D analysis: complete counts and >= 1 citation in the window
-    df["in_cit"] = df["c10"].notna()  # citation analysis: 10-year citations known
-    df["in_noNR"] = df["D_noNR"].notna() & has_cit
+    # All analysis sets are subsets of the papers with complete counts. Those papers are a random prefix of
+    # every stratum (the collector works in sample order). Papers whose citers were downloaded but whose NR
+    # count was not reached are NOT used, even for c10 or D_noNR: among them the highly cited papers are
+    # missing (they need count queries), so including them would bias citations downwards.
+    complete = df["D"].notna()
+    df["in_main"] = complete & has_cit  # D analysis: complete counts and >= 1 citation in the window
+    df["in_cit"] = complete  # citation analysis (includes papers with zero citations in the window)
+    df["in_noNR"] = complete & has_cit
     # population weights and weighted percentiles
+    df["w"] = np.nan
+    df.loc[complete, "w"] = stratum_weights(df, complete)
     for name, mask in [("w_main", df["in_main"]), ("w_cit", df["in_cit"]), ("w_noNR", df["in_noNR"])]:
-        df[name] = np.nan
-        df.loc[mask, name] = stratum_weights(df, mask)
+        df[name] = df["w"].where(mask)
     m = df[df["in_main"]]
     df.loc[m.index, "DP"] = weighted_midrank_percentile(m["D"].to_numpy(), m["w_main"].to_numpy())
     df.loc[m.index, "c10_pct_main"] = weighted_midrank_percentile(m["c10"].astype(float).to_numpy(), m["w_main"].to_numpy())
@@ -184,7 +194,7 @@ def _wls(y, X, w):
     return beta
 
 
-def boot_slope(sub: pd.DataFrame, y_col: str, w_col: str, rng, controls: bool = False, n_boot: int = N_BOOT) -> dict:
+def boot_slope(sub: pd.DataFrame, y_col: str, w_col: str, rng, controls=(), n_boot: int = N_BOOT) -> dict:
     """Population-weighted slope of y on log2(team size); bootstrap resampling papers within strata."""
     sub = sub[sub[y_col].notna() & sub[w_col].notna()]
     n = len(sub)
@@ -193,11 +203,17 @@ def boot_slope(sub: pd.DataFrame, y_col: str, w_col: str, rng, controls: bool = 
     y = sub[y_col].to_numpy(dtype=float)
     w = sub[w_col].to_numpy(dtype=float)
     cols = [np.ones(n), sub["log2_team"].to_numpy()]
-    if controls:
+    if controls is True:
+        controls = ("n_refs", "year", "domain")
+    if "n_refs" in controls:
         cols.append(sub["n_refs"].to_numpy(dtype=float) - sub["n_refs"].mean())
+    if "year" in controls:
         cols.append(sub["publication_year"].to_numpy(dtype=float) - 2005.0)
+    if "domain" in controls:
         dom = pd.get_dummies(sub["domain"], drop_first=True, dtype=float)
         cols.extend(dom[c].to_numpy() for c in dom.columns)
+    if "c10" in controls:
+        cols.append(sub["log1p_c10"].to_numpy(dtype=float) - sub["log1p_c10"].mean())
     X = np.column_stack(cols)
     slope = float(_wls(y, X, w)[1])
     strata = [np.flatnonzero(sub["team_bin"].to_numpy() == b) for b in BIN_ORDER]
@@ -236,6 +252,23 @@ def boot_diff_means(a, b, rng, n_boot: int = N_BOOT) -> dict:
     reps = b[rng.integers(0, len(b), (n_boot, len(b)))].mean(axis=1) - a[rng.integers(0, len(a), (n_boot, len(a)))].mean(axis=1)
     lo, hi = np.percentile(reps, [2.5, 97.5])
     return {"n": int(len(a) + len(b)), "slope": float(b.mean() - a.mean()), "lo": float(lo), "hi": float(hi)}
+
+
+def boot_diff_weighted(a: pd.DataFrame, b: pd.DataFrame, col: str, w_col: str, rng, n_boot: int = N_BOOT) -> dict:
+    """Population-weighted mean of `col` in group b minus group a; papers resampled within team-size strata."""
+    def prep(g):
+        g = g[g[col].notna() & g[w_col].notna()]
+        y, w, bins = g[col].to_numpy(dtype=float), g[w_col].to_numpy(dtype=float), g["team_bin"].to_numpy()
+        return y, w, [np.flatnonzero(bins == k) for k in BIN_ORDER if (bins == k).any()]
+    (ya, wa, sa), (yb, wb, sb) = prep(a), prep(b)
+    if len(ya) < 2 or len(yb) < 2:
+        return {"n": int(len(ya) + len(yb)), "slope": np.nan, "lo": np.nan, "hi": np.nan}
+    wmean = lambda y, w, idx: float(np.sum(y[idx] * w[idx]) / np.sum(w[idx]))  # noqa: E731
+    draw = lambda strata: np.concatenate([s_[rng.integers(0, len(s_), len(s_))] for s_ in strata])  # noqa: E731
+    reps = np.array([wmean(yb, wb, draw(sb)) - wmean(ya, wa, draw(sa)) for _ in range(n_boot)])
+    lo, hi = np.percentile(reps, [2.5, 97.5])
+    full = lambda y: np.arange(len(y))  # noqa: E731
+    return {"n": int(len(ya) + len(yb)), "slope": wmean(yb, wb, full(yb)) - wmean(ya, wa, full(ya)), "lo": float(lo), "hi": float(hi)}
 
 
 def verdict(value: float, lo: float, hi: float, expected_sign: int) -> str:
@@ -306,6 +339,11 @@ def run_checks(df: pd.DataFrame, rng) -> List[dict]:
         "disruption percentile DP", unit="percentile points")
     add("H1c", "With controls (references, year, domain)", boot_slope(m, "DP", "w_main", rng, controls=True), -1,
         "primary", "disruption percentile DP", "D")
+    add("H1d", "With control for 10-year citations", boot_slope(m, "DP", "w_main", rng, controls=("c10",)), -1,
+        "primary", "disruption percentile DP", "D")
+    add("H1e", "With all controls (references, year, domain, citations)",
+        boot_slope(m, "DP", "w_main", rng, controls=("n_refs", "year", "domain", "c10")), -1,
+        "secondary", "disruption percentile DP", "D")
     add("H2", "All papers", boot_slope(cit, "log1p_c10", "w_cit", rng), +1, "primary", "log(1 + c10)", "C")
     add("H2", "All papers, lifetime citations", boot_slope(cit, "log1p_lifetime", "w_cit", rng), +1, "secondary", "log(1 + lifetime citations)")
     s = boot_spearman(cit["team_size"], cit["c10"].astype(float), rng)
@@ -313,12 +351,14 @@ def run_checks(df: pd.DataFrame, rng) -> List[dict]:
     add("H2", "With controls (references, year, domain)", boot_slope(cit, "log1p_c10", "w_cit", rng, controls=True), +1,
         "secondary", "log(1 + c10)", "C")
     # H3: extremes
+    mt = m.assign(top=(m["DP"] >= 90).astype(float))
+    ct = cit.assign(top=(cit["c10_pct"] >= 90).astype(float))
     add("H3", "Share in top 10% of D: teams of 6+ minus solo authors",
-        boot_diff_means((m[m["team_size"] == 1]["DP"] >= 90), (m[m["team_size"] >= 6]["DP"] >= 90), rng), -1,
-        "primary", "top-10% D share", unit="share difference")
+        boot_diff_weighted(mt[mt["team_size"] == 1], mt[mt["team_size"] >= 6], "top", "w_main", rng), -1,
+        "primary", "top-10% D share", unit="share difference, population-weighted")
     add("H3", "Share in top 10% of c10: teams of 6+ minus solo authors",
-        boot_diff_means((cit[cit["team_size"] == 1]["c10_pct"] >= 90), (cit[cit["team_size"] >= 6]["c10_pct"] >= 90), rng), +1,
-        "primary", "top-10% c10 share", unit="share difference")
+        boot_diff_weighted(ct[ct["team_size"] == 1], ct[ct["team_size"] >= 6], "top", "w_cit", rng), +1,
+        "primary", "top-10% c10 share", unit="share difference, population-weighted")
     # H4: citation terciles (weighted terciles of c10 inside the D-analysis set)
     for name, lo_, hi_ in [("bottom", 0, 100 / 3), ("middle", 100 / 3, 200 / 3), ("top", 200 / 3, 100.01)]:
         sub = m[(m["c10_pct_main"] >= lo_) & (m["c10_pct_main"] < hi_)]
@@ -331,7 +371,7 @@ def run_checks(df: pd.DataFrame, rng) -> List[dict]:
     for per in ["2000-2004", "2005-2010"]:
         add("H6", f"Published {per}", boot_slope(m[m["period"] == per], "DP", "w_main", rng), -1, "subgroup", "disruption percentile DP", "D")
         add("H2", f"Published {per}", boot_slope(cit[cit["period"] == per], "log1p_c10", "w_cit", rng), +1, "subgroup", "log(1 + c10)", "C")
-    # H7: variant without NR (larger sample: needs no NR count)
+    # H7: variant without NR
     add("H7", "D without NR term (percentile)", boot_slope(nor, "DP_noNR", "w_noNR", rng), -1, "primary", "percentile of D_noNR", "D")
     # sensitivity
     add("S1", "Journal sources only", boot_slope(m[m["is_journal"]], "DP", "w_main", rng), -1, "sensitivity", "disruption percentile DP", "D")
@@ -583,6 +623,10 @@ def run() -> dict:
         "popweighted_D_mean": float((m["D"] * wm).sum()),
         "popweighted_share_D_positive": float(((m["D"] > 0) * wm).sum()),
         "share_journal_main": float(m["is_journal"].mean()),
+        "n_team_size_truncated_main": int(m["team_size_truncated"].sum()),
+        "weight_share_teams_1_to_10": float(wm[m["team_size"] <= 10].sum()),
+        "kish_effective_n": float(m["w_main"].sum() ** 2 / (m["w_main"] ** 2).sum()),
+        "n_checks": len(checks),
         "by_bin": json.loads(summ.to_json(orient="records")),
         "checks": checks,
         "direction": {"overall": overall},
@@ -607,7 +651,7 @@ def run() -> dict:
         f"**Sample.** {metrics['n_focal_sampled']} focal papers drawn (200 per team-size stratum); "
         f"{metrics['n_focal_complete']} have complete NF/NB/NR counts; {metrics['n_main']} of these have at least one citation "
         f"in the {DEFAULT_WINDOW}-year window and enter the D analysis ({metrics['min_bin_n']}-{metrics['max_bin_n']} per bin); "
-        f"{metrics['n_cit']} have known 10-year citations and enter the citation analysis.",
+        f"all {metrics['n_cit']} complete papers, including those with no citation in the window, enter the citation analysis.",
         "",
         "## Direction checks (verdict rule from results/plan.md)",
         "",
@@ -661,6 +705,18 @@ def run() -> dict:
                  f"local vs server-side counts agree on {integrity['validation_matches']} of {integrity['validation_papers']} validation papers; "
                  f"focal paper found inside its own reference-citer set in {integrity['validation_focal_in_union_ok']} of "
                  f"{integrity['validation_focal_in_union_checked']} checked cases.")
+    h1d = next(c for c in checks if c["id"] == "H1d")
+    notes.append(f"- Part of the DP trend runs through citation volume (most papers have D < 0, and for those more citations "
+                 f"push D further down). Holding log(1 + c10) fixed, the slope is {f2(h1d['value'], 2, True)} "
+                 f"[{f2(h1d['lo'], 2, True)}, {f2(h1d['hi'], 2, True)}] ({h1d['verdict']}) against {f2(h1['value'], 2, True)} without it.")
+    notes.append(f"- The population-weighted slopes mostly describe teams of 1-10: these carry "
+                 f"{f2(100 * metrics['weight_share_teams_1_to_10'], 1)}% of the weight (Kish effective n = {f2(metrics['kish_effective_n'], 0)}). "
+                 "The per-bin means are the evidence for the 11-20 and 21+ bins.")
+    notes.append(f"- {metrics['n_team_size_truncated_main']} analysed papers have exactly 100 listed authors (the API truncates author lists "
+                 "in list responses); they are all in the 21+ bin, and log2(team size) is understated for them.")
+    notes.append(f"- {len(checks)} checks are judged at the 95% level without a multiplicity adjustment; verdicts whose interval "
+                 "ends close to zero are fragile.")
+    notes.append("- An independent review of the code and data is in results/analyst_review.md.")
     notes.append("- Deviation from the plan: plan figures 3-7 (extremes, terciles, domains, periods, D without NR) are condensed into "
                  "one forest plot (fig_c) plus table columns, because a per-bin curve for each subgroup would rest on very few papers.")
     notes.append(f"- Collection status: {metrics['stop_reason']}.")

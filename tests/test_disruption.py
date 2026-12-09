@@ -172,3 +172,11 @@ def test_self_reference_in_focal_refs_is_ignored():
     }
     c = counts_from_graph("F", g)
     assert (c.nf, c.nb, c.nr) == (1, 0, 0)
+
+
+def test_focal_paper_is_not_its_own_citer():
+    # dirty data: the focal paper lists itself as a reference and therefore shows up among its citers
+    citers = [(2005, {"F", "R1"}, "F"), (2006, {"F"}, "A"), (2007, {"F", "R1"}, "B")]
+    assert nf_nb_from_citers("F", 2005, ["R1", "F"], citers) == (1, 1)
+    # without ids the function cannot know, and counts the self-record (documented behaviour)
+    assert nf_nb_from_citers("F", 2005, ["R1", "F"], [c[:2] for c in citers]) == (1, 2)

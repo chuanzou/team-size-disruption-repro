@@ -97,19 +97,24 @@ def nf_nb_from_citers(
     focal_id: str,
     focal_year: int,
     focal_refs: Iterable[str],
-    citers: Iterable[Tuple[Optional[int], Iterable[str]]],
+    citers: Iterable[tuple],
     window: Optional[int] = DEFAULT_WINDOW,
 ) -> Tuple[int, int]:
     """Count NF and NB from the papers that cite the focal paper.
 
-    ``citers`` yields ``(publication_year, referenced_ids)`` for papers that cite the focal paper.
-    The reference lists only need to contain the focal paper's own references to be classified
-    correctly, so a pre-filtered ("relevant references only") list is fine.
+    ``citers`` yields ``(publication_year, referenced_ids)`` or ``(publication_year, referenced_ids,
+    citer_id)`` for papers that cite the focal paper. When the id is given, a record of the focal paper
+    itself (dirty data: a paper listing itself as a reference) is skipped. The reference lists only need
+    to contain the focal paper's own references to be classified correctly, so a pre-filtered
+    ("relevant references only") list is fine.
     """
     refs = set(focal_refs)
     refs.discard(focal_id)
     nf = nb = 0
-    for year, citer_refs in citers:
+    for item in citers:
+        year, citer_refs = item[0], item[1]
+        if len(item) > 2 and item[2] == focal_id:
+            continue
         if not in_window(year, focal_year, window):
             continue
         if refs.isdisjoint(citer_refs):
