@@ -6,10 +6,10 @@ Hi Yifang,
 
 Here is my submission for the coding test. I attempted Project 2, task T1 (reproducing Wu, Wang & Evans, Nature 2019), and Design Test Option A for the same project.
 
-- Repository: <GitHub repository link>
+- Repository: https://github.com/chuanzou/team-size-disruption-repro
 - Demo video (under 5 minutes, narrated): <video link>
-- Design Test deliverable (agent workflow figure): <link to design/figure1.pdf in the repository>
-- Report: `report/report.pdf` in the repository
+- Design Test deliverable (agent workflow figure): https://github.com/chuanzou/team-size-disruption-repro/blob/main/design/figure1.pdf (PNG: https://github.com/chuanzou/team-size-disruption-repro/blob/main/design/figure1.png)
+- Report: https://github.com/chuanzou/team-size-disruption-repro/blob/main/report/report.pdf
 
 What works. A four-role agent pipeline (Planner, Collector, Analyst, Writer) with a small harness that gates each stage, retries failures at most twice and logs every step to disk. `python src/run_pipeline.py` runs end to end on the cached data. On a stratified random sample of OpenAlex articles from 2000 to 2010, the disruption index falls and 10-year citations rise as team size grows, which is the direction the paper reports; both confidence intervals exclude zero.
 

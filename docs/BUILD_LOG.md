@@ -36,6 +36,8 @@ Times are US Eastern (EST), 9 Dec 2026, taken from file and log timestamps. One 
 - 12:46 Full pipeline run end to end in about 9 seconds, all gates passing. Retry path exercised on purpose by
   hiding the report template: three attempts logged, then a clean failure. C7 README finalised (its results
   block is rewritten by the Writer stage). C9 done: `video/SHOT_LIST.md`, `EMAIL_DRAFT.md`.
+- 15:27 Commit author name corrected (it carried a pasted shell line from the global git config); repository
+  published at https://github.com/chuanzou/team-size-disruption-repro and the links added to `EMAIL_DRAFT.md`.
 
 ## Not done
 
