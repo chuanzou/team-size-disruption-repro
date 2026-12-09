@@ -1,0 +1,90 @@
+{
+  "stage": "planner",
+  "attempt": 1,
+  "status": "ok",
+  "seconds": 0.0,
+  "error": null,
+  "gate": [
+    {
+      "check": "results/plan.md exists",
+      "ok": true
+    },
+    {
+      "check": "plan has section '## Research question'",
+      "ok": true
+    },
+    {
+      "check": "plan has section '## Claims to reproduce'",
+      "ok": true
+    },
+    {
+      "check": "plan has section '## Metric definitions'",
+      "ok": true
+    },
+    {
+      "check": "plan has section '## Data needs'",
+      "ok": true
+    },
+    {
+      "check": "plan has section '## Figure list'",
+      "ok": true
+    },
+    {
+      "check": "plan has section '## Acceptance checks'",
+      "ok": true
+    },
+    {
+      "check": "plan has section '## Known deviations from the paper'",
+      "ok": true
+    },
+    {
+      "check": "plan mentions NF",
+      "ok": true
+    },
+    {
+      "check": "plan mentions NB",
+      "ok": true
+    },
+    {
+      "check": "plan mentions NR",
+      "ok": true
+    },
+    {
+      "check": "plan mentions H1",
+      "ok": true
+    },
+    {
+      "check": "plan mentions H2",
+      "ok": true
+    },
+    {
+      "check": "artifacts/planner/paper_notes.md exists",
+      "ok": true
+    }
+  ],
+  "result": {
+    "mode": "replay",
+    "plan_lines": 81,
+    "hypotheses": [
+      "H1",
+      "H2",
+      "H3",
+      "H4",
+      "H5",
+      "H6",
+      "H7"
+    ]
+  },
+  "outputs": [
+    {
+      "path": "results/plan.md",
+      "bytes": 11321,
+      "sha256": "8589f92378445a33"
+    },
+    {
+      "path": "artifacts/planner/paper_notes.md",
+      "bytes": 13336,
+      "sha256": "3b979bbfbbcc75c5"
+    }
+  ]
+}

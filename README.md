@@ -7,7 +7,7 @@ Wu, Wang & Evans, ["Large teams develop and small teams disrupt science and tech
 **Input question.** How does team size influence the balance between disruptive innovation and developmental
 research in science and technology?
 
-**Output.** [`report/report.pdf`](report/report.pdf) (5 pages), the scripts in `src/`, the intermediate data in
+**Output.** [`report/report.pdf`](report/report.pdf) (6 pages), the scripts in `src/`, the intermediate data in
 `data/` and `results/`, the agent prompts in `prompts/`, and the workflow figure in
 [`design/figure1.pdf`](design/figure1.pdf) (Design Test, Option A).
 
@@ -18,21 +18,28 @@ with the paper.
 
 ![Mean disruption percentile and raw disruption index by team size](results/fig_a_disruption_vs_team_size.png)
 
-| Team size | n | Mean disruption percentile [95% CI] | Share with D > 0 | Median 10-year citations | Mean 10-year citations [95% CI] |
-|---|---|---|---|---|---|
-| 1 | 89 | 58.2 [51.9, 63.8] | 38% | 14 | 23.1 [17.5, 29.3] |
-| 2 | 91 | 55.5 [49.9, 61.0] | 27% | 14 | 37.7 [21.8, 62.3] |
-| 3 | 90 | 50.8 [45.1, 56.6] | 21% | 16 | 28.5 [20.2, 38.8] |
-| 4 | 93 | 49.6 [43.9, 55.1] | 22% | 22 | 34.1 [25.9, 43.2] |
-| 5 | 91 | 46.1 [40.1, 52.3] | 20% | 21 | 36.3 [27.6, 46.1] |
-| 6–10 | 92 | 40.8 [34.8, 47.2] | 16% | 23 | 49.0 [34.5, 68.4] |
-| 11–20 | 92 | 44.0 [39.0, 49.4] | 13% | 40 | 67.1 [50.6, 87.2] |
-| 21+ | 92 | 34.6 [29.5, 39.8] | 8% | 36 | 119.4 [78.6, 169.9] |
+<!-- results:start -->
+*This block is rewritten by the Writer stage from `results/metrics.json`. Current data: 742 of 1,600 sampled focal papers have complete counts; 730 enter the disruption analysis.*
+
+| Team size | n | Mean DP [95% CI] | Mean D | D > 0 | n (cit.) | Median c10 | Mean c10 [95% CI] |
+|---|---|---|---|---|---|---|---|
+| 1 | 89 | 58.3 [52.0, 63.9] | -0.0022 | 38% | 93 | 14 | 23.6 [17.9, 30.5] |
+| 2 | 91 | 55.6 [50.0, 61.2] | -0.0021 | 27% | 93 | 14 | 37.7 [20.8, 63.2] |
+| 3 | 90 | 50.9 [45.1, 56.8] | -0.0036 | 21% | 93 | 15 | 28.9 [20.2, 40.5] |
+| 4 | 93 | 49.7 [44.0, 55.3] | -0.0018 | 22% | 93 | 22 | 35.1 [26.9, 44.8] |
+| 5 | 91 | 46.2 [40.2, 52.1] | -0.0072 | 20% | 93 | 21 | 36.5 [28.1, 45.6] |
+| 6-10 | 92 | 40.9 [35.1, 46.7] | -0.0079 | 16% | 93 | 23 | 50.5 [34.8, 71.3] |
+| 11-20 | 92 | 44.0 [39.1, 49.2] | -0.0055 | 13% | 92 | 40 | 66.4 [48.9, 87.7] |
+| 21+ | 92 | 34.6 [29.4, 39.9] | -0.0098 | 8% | 92 | 36 | 122.5 [79.8, 175.3] |
+
+DP = disruption percentile (population-weighted), D = raw disruption index, c10 = citations within 10 years.
 
 Headline tests (population-weighted regression on log2 team size, bootstrap 95% CI):
 
-- **H1, disruption falls with team size:** −6.0 percentile points per doubling of team size [−8.2, −3.7], n = 730. Verdict: match.
-- **H2, citations rise with team size:** +0.25 in log(1 + c10) per doubling [+0.15, +0.35], n = 797. Verdict: match.
+- **H1, disruption falls with team size:** -6.05 percentile points per doubling of team size [-8.27, -3.76], n = 730. Verdict: match. With 10-year citations held fixed: -3.80 [-5.73, -1.69] (match); with references, year, domain and citations all held fixed: -2.55 [-4.94, -0.22] (match).
+- **H2, citations rise with team size:** +0.251 in log(1 + c10) per doubling [+0.152, +0.357], n = 742. Verdict: match.
+- **Overall:** Both headline trends of the paper are reproduced in direction: disruption falls and citations rise as teams get larger.
+<!-- results:end -->
 
 The full table of checks (controls, citation terciles, domains, periods, D without the NR term, sensitivity
 runs) is in [`results/analysis_notes.md`](results/analysis_notes.md) and in the report.
@@ -86,7 +93,7 @@ Single stages can be run on their own: `python src/collect_openalex.py`, `python
 
 - `python src/run_pipeline.py` runs end to end on the cached sample, offline, with gates and artifacts for
   every stage.
-- Disruption index module `src/disruption.py` with 16 unit tests on a hand-made citation graph, including a
+- Disruption index module `src/disruption.py` with 17 unit tests on a hand-made citation graph, including a
   test that the graph-based and the count-based computation agree.
 - Collector with on-disk cache, retry with exponential backoff, rate limiting, credit-budget tracking and a
   clean stop; resumable. 1,600 focal papers sampled, 742 with complete counts, 32,098 citing works stored.
@@ -94,6 +101,10 @@ Single stages can be run on their own: `python src/collect_openalex.py`, `python
   the server-side counts, and the focal paper is found in its own reference-citer set in 8 of 8 cases.
 - Analysis following the Planner's acceptance checks: binned means with bootstrap 95% CIs, population-weighted
   regression slopes, a verdict for each of seven hypotheses plus four sensitivity runs, three figures.
+- Independent review by a separate agent (`results/analyst_review.md`): it reproduced both headline slopes
+  from the per-paper table with its own code and recomputed NF/NB from the raw cache with full reference lists
+  (0 mismatches in 782 papers). Its findings were applied: population weights in the H3 comparison, weight
+  denominators, a citation-controlled slope, exclusion of self-records among citers.
 - Report PDF generated from a template in which every number is a placeholder filled from
   `results/metrics.json`; the build fails on an unknown placeholder.
 - Design figure (`design/figure1.pdf`, `.png`, source `design/make_figure1.py`).
@@ -177,7 +188,9 @@ How the agents were actually used, stated plainly:
 
 - The **Planner** and **Writer** text artifacts were written by Claude Code subagents working from the role
   prompts. The Planner read the Nature preview page and the arXiv preprint (the Nature full text is
-  paywalled) and marked what it could not verify.
+  paywalled) and marked what it could not verify. The Writer's file write was refused by the subagent
+  sandbox, so it returned the template as text and the lead session saved it verbatim, then edited two
+  sentences (the Table 1 legend and the API-budget sentence).
 - The **Collector** and **Analyst** code was written and run by the lead Claude Code session acting in those
   roles, not by separate subagents: with about 1,000 API requests available for the day, exploratory
   agent-written API calls were not affordable. A separate Claude Code subagent then audited the analysis
@@ -222,24 +235,43 @@ EMAIL_DRAFT.md          draft of the submission email
 ## Limitations
 
 - **Small sample.** About 90 papers per bin. Sub-group results (single domains, citation terciles) are
-  noisy; two of four domains have the expected sign but are not statistically resolved.
+  noisy; two of four domains have the expected sign but are not statistically resolved. 36 checks are judged
+  at the 95% level without a multiplicity adjustment, so verdicts whose interval ends near zero are fragile.
+- **The disruption trend partly runs through citation volume.** Most papers have D < 0, and for those, more
+  citations push D further down. Holding 10-year citations fixed removes about a third of the percentile
+  slope; the sign stays negative and the interval still excludes zero (see the results block above).
+- **Field mix.** Solo papers are disproportionately social sciences and mid-size teams health sciences, so
+  part of the pooled slope is a contrast between fields. Physical sciences, the largest domain in the sample,
+  shows essentially no trend.
+- **The weighted slopes describe teams of 1–10**, which carry about 97% of the population weight. The
+  evidence for the 11–20 and 21+ bins is the per-bin means.
 - **Subset bias.** Only articles with 5–100 references and at least one citation, 2000–2010. Papers with
   very short or very long reference lists are excluded, and reference count is itself related to D.
 - **OpenAlex coverage.** OpenAlex indexes more citing works than Web of Science, which inflates NR and pushes
   raw D towards zero (mean D is about −0.005 here). This is why the percentile is the headline measure. The
   percentile is computed inside this sample, so its values are not comparable with the paper's.
 - **Window.** Year resolution; a work published earlier in the same year as the focal paper counts as "later".
-- **Team size** is the number of authorships; bins instead of single sizes above five authors.
+- **Team size** is the number of authorships; bins instead of single sizes above five authors. The API
+  truncates author lists at 100 in list responses (17 analysed papers), so the 21+ bin should be read only as
+  "more than 20 authors".
 - **Association, not causation.** No within-author comparison and no control for journal or sub-field.
 - **Agent provenance.** As described above, two of the four roles were carried out by the lead session.
 
 ## Time spent (wall clock of the agent build session, 9 Dec 2026)
 
-| Stage | Time |
+The build took about 40 minutes of wall-clock time from the first probe to the final end-to-end run. Stages
+overlapped, because subagents worked in the background while the lead session wrote code.
+
+| Stage | Approximate time |
 |---|---|
-| Environment and API probing, repo skeleton (C1) | 10 min |
-| Disruption module and tests (C3) | 5 min |
-| Collector, including one failed attempt and the fix (C2) | 20 min |
-| Analysis and figures (C4) | 15 min |
-| Harness and report builder (C5, C6) | 20 min |
-| README, shot list, email draft, design figure (C7–C9) | 20 min |
+| Environment and API probing, repo skeleton (C1) | 5 min |
+| Disruption module and tests (C3) | 2 min |
+| Collector, including the failed first attempt and about 6 minutes of API calls (C2) | 12 min |
+| Analysis and figures, first pass (C4) | 6 min |
+| Harness and report builder (C5) | 6 min |
+| Independent review (subagent, 8 min in the background) and applying its findings | 10 min |
+| Report: Writer subagent (15 min in the background), saving and layout fixes (C6) | 8 min of lead time |
+| Design figure (subagent, 14 min in the background) and touch-up (C8) | 2 min of lead time |
+| README, shot list, email draft, transcript, build log (C7, C9) | 8 min |
+
+Recording the demo video is not included.

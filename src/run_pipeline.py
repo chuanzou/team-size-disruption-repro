@@ -81,7 +81,7 @@ def describe(paths: List[str]) -> List[dict]:
 def require(cond: bool, message: str, gate: List[dict]) -> None:
     gate.append({"check": message, "ok": bool(cond)})
     if not cond:
-        raise GateFailure(message)
+        raise GateFailure(f"gate check not satisfied: {message}")
 
 
 # --------------------------------------------------------------------------- LLM backend (optional)
@@ -222,7 +222,7 @@ STAGES: Dict[str, dict] = {
         "fn": stage_writer,
         "inputs": ["prompts/writer.md", "report/report_template.md", "results/metrics.json", "results/analysis_notes.md",
                    "src/build_report.py"],
-        "outputs": ["report/report.md", "report/report.pdf"],
+        "outputs": ["report/report.md", "report/report.pdf", "README.md"],
     },
 }
 ORDER = ["planner", "collector", "analyst", "writer"]

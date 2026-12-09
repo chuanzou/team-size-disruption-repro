@@ -1,0 +1,72 @@
+{
+  "stage": "collector",
+  "attempt": 1,
+  "status": "ok",
+  "seconds": 2.3,
+  "error": null,
+  "gate": [
+    {
+      "check": "at least 200 focal papers complete (have 742)",
+      "ok": true
+    },
+    {
+      "check": "every team-size stratum has >= 20 complete papers (thin: [])",
+      "ok": true
+    },
+    {
+      "check": "local and server-side counts agree on all 8 validation papers",
+      "ok": true
+    }
+  ],
+  "result": {
+    "mode": "offline replay from data/raw",
+    "totals": {
+      "focal_sampled": 1600,
+      "focal_complete": 742,
+      "focal_with_citers_downloaded": 782,
+      "citing_works": 32098,
+      "ref_citer_count_queries": 742
+    },
+    "stop_reason": "offline replay reached the end of the cached data (run with --online to extend)",
+    "this_run": {
+      "cache_hits": 981,
+      "network_calls": 0,
+      "credits_used": 0,
+      "retries": 0,
+      "errors": 0,
+      "credits_left": null
+    },
+    "per_stratum_complete": {
+      "1": 93,
+      "2": 93,
+      "3": 93,
+      "4": 93,
+      "5": 93,
+      "6-10": 93,
+      "11-20": 92,
+      "21+": 92
+    }
+  },
+  "outputs": [
+    {
+      "path": "data/focal_papers.parquet",
+      "bytes": 641356,
+      "sha256": "c8552960ef7a11d3"
+    },
+    {
+      "path": "data/citers.parquet",
+      "bytes": 884868,
+      "sha256": "092a390f38a85c87"
+    },
+    {
+      "path": "data/ref_citer_counts.parquet",
+      "bytes": 15355,
+      "sha256": "05c2fc2f6d3aba3d"
+    },
+    {
+      "path": "data/manifest.json",
+      "bytes": 6822,
+      "sha256": "603e6fb7b01e7c68"
+    }
+  ]
+}

@@ -1,6 +1,26 @@
-12:31:39 INFO    pipeline start: stages=['analyst'] agent=replay online=False run_dir=artifacts/runs/20261209_123139
-12:31:39 INFO    [analyst] attempt 1/3 started (prompt: prompts/analyst.md)
-12:31:39 INFO    [analyst] unit tests: 16 passed in 0.02s
-12:31:47 INFO    [analyst] direction check vs paper: H1=match, H2=match -> overall: match
-12:31:47 INFO    [analyst] attempt 1 ok in 7.5s: 9 gate checks passed
-12:31:47 INFO    pipeline finished in 7.5s
+12:47:41 INFO    pipeline start: stages=['planner', 'collector', 'analyst', 'writer'] agent=replay online=False run_dir=artifacts/runs/20261209_124741
+12:47:41 INFO    [planner] attempt 1/3 started (prompt: prompts/planner.md)
+12:47:41 INFO    [planner] attempt 1 ok in 0.0s: 14 gate checks passed
+12:47:41 INFO    [collector] attempt 1/3 started (prompt: prompts/collector.md)
+12:47:42 INFO    stratum 1     population=1689875 sampled=200 dropped=0
+12:47:42 INFO    stratum 2     population=2158491 sampled=200 dropped=0
+12:47:42 INFO    stratum 3     population=2029880 sampled=200 dropped=0
+12:47:42 INFO    stratum 4     population=1627922 sampled=200 dropped=0
+12:47:42 INFO    stratum 5     population=1201899 sampled=200 dropped=0
+12:47:42 INFO    stratum 6-10  population=2186537 sampled=200 dropped=0
+12:47:42 INFO    stratum 11-20 population=288240 sampled=200 dropped=0
+12:47:42 INFO    stratum 21+   population=27781 sampled=200 dropped=0
+12:47:42 INFO    wave 0 done: citers for 196 focal papers, counts for 200 (credits left: None)
+12:47:42 INFO    wave 1 done: citers for 392 focal papers, counts for 400 (credits left: None)
+12:47:43 INFO    wave 2 done: citers for 587 focal papers, counts for 600 (credits left: None)
+12:47:43 INFO    offline replay reached the end of the cached data (run with --online to extend)
+12:47:43 INFO    [collector] offline replay from data/raw
+12:47:43 INFO    [collector] stop reason: offline replay reached the end of the cached data (run with --online to extend)
+12:47:43 INFO    [collector] attempt 1 ok in 2.3s: 3 gate checks passed
+12:47:43 INFO    [analyst] attempt 1/3 started (prompt: prompts/analyst.md)
+12:47:43 INFO    [analyst] unit tests: 17 passed in 0.02s
+12:47:49 INFO    [analyst] direction check vs paper: H1=match, H2=match -> overall: match
+12:47:49 INFO    [analyst] attempt 1 ok in 6.0s: 9 gate checks passed
+12:47:49 INFO    [writer] attempt 1/3 started (prompt: prompts/writer.md)
+12:47:50 INFO    [writer] attempt 1 ok in 0.5s: 7 gate checks passed
+12:47:50 INFO    pipeline finished in 8.8s

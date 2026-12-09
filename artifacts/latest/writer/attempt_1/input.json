@@ -1,0 +1,34 @@
+{
+  "stage": "writer",
+  "attempt": 1,
+  "prompt_file": "prompts/writer.md",
+  "agent_backend": "replay",
+  "online": false,
+  "inputs": [
+    {
+      "path": "prompts/writer.md",
+      "bytes": 1353,
+      "sha256": "543a69b18236ba03"
+    },
+    {
+      "path": "report/report_template.md",
+      "bytes": 18593,
+      "sha256": "387238f795d17bf5"
+    },
+    {
+      "path": "results/metrics.json",
+      "bytes": 24243,
+      "sha256": "709af70704af0aca"
+    },
+    {
+      "path": "results/analysis_notes.md",
+      "bytes": 6931,
+      "sha256": "7d0983eaf7b305dc"
+    },
+    {
+      "path": "src/build_report.py",
+      "bytes": 21252,
+      "sha256": "fb728dbb89c0aea4"
+    }
+  ]
+}

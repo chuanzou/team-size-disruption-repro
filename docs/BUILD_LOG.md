@@ -1,20 +1,44 @@
 # Build log
 
-Times are US Eastern (EST), 9 Dec 2026. One line per step; newest at the bottom.
+Times are US Eastern (EST), 9 Dec 2026, taken from file and log timestamps. One line per step.
 
-- 12:08 Probed environment (Python 3.12, uv, git, graphviz; no `claude` CLI on PATH, no ANTHROPIC_API_KEY).
-- 12:10 Probed OpenAlex API. Finding: without an API key the budget is 1,000 credits/day shared per IP;
-  list requests cost 1 credit, singleton lookups cost 0. This drives the collection design (batched citer
+- 12:08 Probed the environment (Python 3.12, uv, git, graphviz; no `claude` CLI on PATH, no ANTHROPIC_API_KEY).
+- 12:10 Probed the OpenAlex API. Finding: without an API key the budget is 1,000 credits per day shared per IP;
+  list requests cost 1 credit, single-work lookups cost 0. This drives the collection design (batched citer
   downloads, one exact count query per focal paper for NR, budget-aware resumable collector).
-- 12:17 C1 done: repo skeleton, .venv (uv, Python 3.12), requirements.txt, .gitignore, role prompts in prompts/.
-- 12:14 C3 done: `src/disruption.py` + 16 unit tests on a hand-made citation graph (all pass).
-- 12:17 C2 step 1: stratified focal sample drawn (8 strata x 200, 16 credits).
-- 12:19 Planner agent (Claude Code subagent, prompt `prompts/planner.md`) delivered `results/plan.md` and
-  `artifacts/planner/paper_notes.md`. It read the Nature preview page and the arXiv preprint.
-- 12:20 First online collection attempt failed with HTTP 401: cursor paging needs an API key. Cost: 1 credit.
-  Fix: page-number paging (works without a key) plus a completeness check (distinct ids == server count).
-- 12:27 C2 done: online run used 973 credits and stopped cleanly at the reserve. 742 of 1,600 sampled focal
-  papers have complete counts (92-93 per stratum), 32,098 citing works stored. Validation: local NF+NB and NB
+- 12:13 C1 done: repo skeleton, `.venv` (uv, Python 3.12), `requirements.txt`, `.gitignore`, role prompts. Commit.
+- 12:13 Started two Claude Code subagents in the background: Planner (plan) and a figure agent (design figure).
+- 12:15 C3 done: `src/disruption.py` and 16 unit tests on a hand-made citation graph, all passing.
+- 12:17 C2 step 1: stratified focal sample drawn (8 strata x 200 papers, 16 credits).
+- 12:18 Planner agent delivered `results/plan.md` and `artifacts/planner/paper_notes.md`. It read the Nature
+  preview page and the arXiv preprint and proposed seven hypotheses and a verdict rule.
+- 12:19 First online collection attempt failed with HTTP 401: cursor paging needs an API key (cost: 1 credit).
+  Fix: page-number paging, which works without a key, plus a completeness check (distinct ids == server count).
+- 12:27 C2 done: the online run used 973 credits and stopped cleanly at the reserve. 742 of 1,600 sampled focal
+  papers have complete counts (92-93 per stratum); 32,098 citing works stored. Validation: local NF + NB and NB
   equal the server-side counts for 8 of 8 test papers.
-- 12:31 C4 done: `src/analyze.py` implements the plan's acceptance checks. H1 and H2 both "match".
-- 12:33 Design figure (C8) delivered by a Claude Code subagent: `design/figure1.pdf` / `.png`.
+- 12:28 C4 first pass: `src/analyze.py` implements the plan's acceptance checks; H1 and H2 both "match".
+  Started the Writer subagent and an independent review subagent in the background.
+- 12:29 C8 done: design figure delivered by the figure agent (`design/figure1.pdf`, `.png`); the lead added two
+  descriptor lines and corrected the artifact path in the harness band.
+- 12:30 C5: `src/run_pipeline.py` (stages, gates, at most 2 retries, per-attempt artifacts) and
+  `src/build_report.py` (template to Markdown to PDF). Offline replay rebuilds the data tables byte for byte.
+  A fresh `git clone` without `data/raw/` runs from the committed tables.
+- 12:32 Lead found a selection problem: the citation analysis included papers whose highly cited neighbours
+  were still waiting for count queries. Fixed by using complete papers only.
+- 12:36 Review agent delivered `results/analyst_review.md`. It reproduced both headline slopes independently and
+  recomputed NF/NB from the raw cache (0 mismatches in 782 papers). Findings applied: population weights in the
+  H3 comparison (its disruption half is now "match, not resolved"), weight denominators, citation-controlled
+  slopes H1d and H1e, exclusion of self-records among citers (17th unit test), limitations text.
+- 12:43 Writer agent returned the report template as text (its file write was refused by the tool sandbox); the
+  lead saved it verbatim to `report/report_template.md`, then fixed table column widths, the weight column of the
+  accounting table and an axis label that the Writer had flagged. C6 done: `report/report.pdf`, 6 pages.
+- 12:46 Full pipeline run end to end in about 9 seconds, all gates passing. Retry path exercised on purpose by
+  hiding the report template: three attempts logged, then a clean failure. C7 README finalised (its results
+  block is rewritten by the Writer stage). C9 done: `video/SHOT_LIST.md`, `EMAIL_DRAFT.md`.
+
+## Not done
+
+- Top-up of the sample to all 1,600 papers (needs a second day of keyless budget or a free API key).
+- A live run of `--agent claude` (no Claude Code CLI on the build machine).
+- The demo video itself (to be recorded by the candidate from `video/SHOT_LIST.md`).

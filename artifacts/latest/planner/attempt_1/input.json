@@ -1,0 +1,19 @@
+{
+  "stage": "planner",
+  "attempt": 1,
+  "prompt_file": "prompts/planner.md",
+  "agent_backend": "replay",
+  "online": false,
+  "inputs": [
+    {
+      "path": "prompts/planner.md",
+      "bytes": 2164,
+      "sha256": "6cf3972ec96220ce"
+    },
+    {
+      "path": "prompts/task.md",
+      "bytes": 1421,
+      "sha256": "7f5bd0e44a69a426"
+    }
+  ]
+}

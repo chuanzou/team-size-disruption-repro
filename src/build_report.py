@@ -287,8 +287,10 @@ def build_pdf(md_text: str, out_path: Path) -> int:
             i -= 1
             data = [[Paragraph(_inline(c), styles["cellb" if r == 0 else "cell"]) for c in row] for r, row in enumerate(rows)]
             ncol = len(rows[0])
-            lens = [max(len(row[k]) for row in rows) for k in range(ncol)]
-            lens = [min(max(n, 5), 34) for n in lens]
+            # column weight: never narrower than its longest word (no mid-word wraps), long cells may wrap
+            longest_word = [max(len(wd) for row in rows for wd in (row[k].split() or [""])) for k in range(ncol)]
+            longest_cell = [max(len(row[k]) for row in rows) for k in range(ncol)]
+            lens = [max(lw + 2.5, min(lc, 30) ** 0.85) for lw, lc in zip(longest_word, longest_cell)]
             widths = [page_w * n / sum(lens) for n in lens]
             tbl = Table(data, colWidths=widths, repeatRows=1)
             tbl.setStyle(TableStyle([
@@ -324,10 +326,46 @@ def build_pdf(md_text: str, out_path: Path) -> int:
     return doc.page
 
 
+README_START, README_END = "<!-- results:start -->", "<!-- results:end -->"
+
+
+def update_readme() -> bool:
+    """Rewrite the results block of README.md (between the two markers) from results/metrics.json."""
+    readme = ROOT / "README.md"
+    text = readme.read_text()
+    if README_START not in text or README_END not in text:
+        return False
+    v = placeholders(json.loads((RESULTS / "metrics.json").read_text()))
+    block = "\n".join([
+        README_START,
+        f"*This block is rewritten by the Writer stage from `results/metrics.json`. Current data: {v['n_focal_complete']} of "
+        f"{v['n_focal_sampled']} sampled focal papers have complete counts; {v['n_main']} enter the disruption analysis.*",
+        "",
+        v["table_by_team_size"],
+        "",
+        "DP = disruption percentile (population-weighted), D = raw disruption index, c10 = citations within 10 years.",
+        "",
+        "Headline tests (population-weighted regression on log2 team size, bootstrap 95% CI):",
+        "",
+        f"- **H1, disruption falls with team size:** {v['h1_slope']} percentile points per doubling of team size {v['h1_ci']}, "
+        f"n = {v['h1_n']}. Verdict: {v['h1_verdict']}. With 10-year citations held fixed: {v['h1d_slope']} {v['h1d_ci']} "
+        f"({v['h1d_verdict']}); with references, year, domain and citations all held fixed: {v['h1e_slope']} {v['h1e_ci']} ({v['h1e_verdict']}).",
+        f"- **H2, citations rise with team size:** {v['h2_slope']} in log(1 + c10) per doubling {v['h2_ci']}, n = {v['h2_n']}. "
+        f"Verdict: {v['h2_verdict']}.",
+        f"- **Overall:** {v['overall_sentence']}",
+        README_END,
+    ])
+    new_text = text[: text.index(README_START)] + block + text[text.index(README_END) + len(README_END):]
+    if new_text != text:
+        readme.write_text(new_text)
+    return True
+
+
 def build() -> dict:
     text = render_markdown()
     pages = build_pdf(text, REPORT / "report.pdf")
-    return {"pages": pages, "markdown_chars": len(text), "pdf": str(REPORT / "report.pdf")}
+    readme_updated = update_readme()
+    return {"pages": pages, "markdown_chars": len(text), "pdf": str(REPORT / "report.pdf"), "readme_results_block": readme_updated}
 
 
 def main(argv=None) -> int:

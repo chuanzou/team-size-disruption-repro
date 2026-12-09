@@ -1,0 +1,34 @@
+{
+  "stage": "collector",
+  "attempt": 1,
+  "prompt_file": "prompts/collector.md",
+  "agent_backend": "replay",
+  "online": false,
+  "inputs": [
+    {
+      "path": "prompts/collector.md",
+      "bytes": 1411,
+      "sha256": "d8ebc64e1da0d4b1"
+    },
+    {
+      "path": "results/plan.md",
+      "bytes": 11321,
+      "sha256": "8589f92378445a33"
+    },
+    {
+      "path": "src/collect_openalex.py",
+      "bytes": 19987,
+      "sha256": "2cdecc61708947ee"
+    },
+    {
+      "path": "src/openalex_client.py",
+      "bytes": 8536,
+      "sha256": "6d2573344222b9a4"
+    },
+    {
+      "path": "data/raw/",
+      "files": 990,
+      "bytes": 21150932
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "stage": "writer",
+  "attempt": 1,
+  "status": "ok",
+  "seconds": 0.5,
+  "error": null,
+  "gate": [
+    {
+      "check": "report/report_template.md exists",
+      "ok": true
+    },
+    {
+      "check": "no unresolved placeholders in report/report.md",
+      "ok": true
+    },
+    {
+      "check": "report has 4-6 pages (has 6)",
+      "ok": true
+    },
+    {
+      "check": "report states the overall direction verdict",
+      "ok": true
+    },
+    {
+      "check": "report contains 'Limitations'",
+      "ok": true
+    },
+    {
+      "check": "report contains 'fig_a_disruption_vs_team_size.png'",
+      "ok": true
+    },
+    {
+      "check": "report contains 'fig_b_citations_vs_team_size.png'",
+      "ok": true
+    }
+  ],
+  "result": {
+    "mode": "replay",
+    "pages": 6,
+    "markdown_chars": 22465,
+    "pdf": "/Users/zouchuan/Desktop/FSU/report/report.pdf",
+    "readme_results_block": true
+  },
+  "outputs": [
+    {
+      "path": "report/report.md",
+      "bytes": 22511,
+      "sha256": "08d97797fddcec56"
+    },
+    {
+      "path": "report/report.pdf",
+      "bytes": 564813,
+      "sha256": "7cab123d1b040891"
+    },
+    {
+      "path": "README.md",
+      "bytes": 18343,
+      "sha256": "56a03eab0ebf914d"
+    }
+  ]
+}

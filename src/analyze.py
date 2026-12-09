@@ -479,6 +479,11 @@ def fig_b(summ, checks, path: Path):
     _points(ax, x, summ["mean_c10"].to_numpy(), summ["c10_ci_lo"].to_numpy(), summ["c10_ci_hi"].to_numpy(), summ["n_cit"], ORANGE, "Mean (95% CI)")
     ax.plot(x, summ["median_c10"], "s", mfc="white", mec=ORANGE, ms=5, zorder=4, label="Median")
     ax.set_yscale("log")
+    ymax = float(np.nanmax(summ["c10_ci_hi"]))
+    ticks = [t for t in (5, 10, 20, 50, 100, 200, 500, 1000) if t <= ymax * 1.6]
+    ax.set_yticks(ticks)
+    ax.set_yticklabels([str(t) for t in ticks])
+    ax.minorticks_off()
     ax.set_ylabel("Citations within 10 years, c10 (log scale)", fontsize=9.5)
     ax.set_title("Citations received", loc="left", fontsize=11, fontweight="bold")
     ax.text(0.03, 0.97, f"slope of log(1 + c10): {h2['value']:+.3f} per doubling\n95% CI [{h2['lo']:+.3f}, {h2['hi']:+.3f}]",
@@ -495,8 +500,8 @@ def fig_c(checks, path: Path):
     c_rows = [c for c in checks if c["panel"] == "C"]
     fig, axes = plt.subplots(1, 2, figsize=(12.0, 5.0))
     for ax, rows, color, title, xlabel in [
-        (axes[0], d_rows, BLUE, "a  Disruption percentile", "Percentile points per doubling of team size"),
-        (axes[1], c_rows, ORANGE, "b  10-year citations", "Change in log(1 + c10) per doubling of team size"),
+        (axes[0], d_rows, BLUE, "a  Disruption percentile", "Percentile points per doubling"),
+        (axes[1], c_rows, ORANGE, "b  10-year citations", "Change in log(1 + c10) per doubling"),
     ]:
         ypos = np.arange(len(rows))[::-1]
         for y, r in zip(ypos, rows):
@@ -545,14 +550,14 @@ def summary_markdown(summ: pd.DataFrame) -> str:
 
 def accounting_markdown(df: pd.DataFrame) -> str:
     lines = [
-        "| Team size | Population N_h | Sampled | Complete counts | Analysed (c10 >= 1) | Dropped (c10 = 0) | Weight N_h / n_h | Server-side NF/NB | Mean refs | Journal share |",
+        "| Team size | N_h | Sampled | Complete | Analysed | Uncited | Weight | Server route | Mean refs | Journal |",
         "|---|---|---|---|---|---|---|---|---|---|",
     ]
     for b in BIN_ORDER:
         g = df[df["team_bin"] == b]
         comp = g[g["D"].notna()]
         main = g[g["in_main"]]
-        w = g["stratum_population"].iloc[0] / max(len(main), 1)
+        w = g["stratum_population"].iloc[0] / max(len(comp), 1)
         lines.append(
             f"| {b} | {int(g['stratum_population'].iloc[0]):,} | {len(g)} | {len(comp)} | {len(main)} | {len(comp) - len(main)} | "
             f"{w:,.0f} | {int((main['method'] == 'server').sum())} | {f2(main['n_refs'].mean(), 1)} | {f2(100 * main['is_journal'].mean(), 0)}% |"
