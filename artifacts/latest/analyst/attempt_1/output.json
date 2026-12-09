@@ -1,0 +1,103 @@
+{
+  "stage": "analyst",
+  "attempt": 1,
+  "status": "ok",
+  "seconds": 7.5,
+  "error": null,
+  "gate": [
+    {
+      "check": "unit tests pass (16 passed in 0.02s)",
+      "ok": true
+    },
+    {
+      "check": "results/fig_a_disruption_vs_team_size.png written",
+      "ok": true
+    },
+    {
+      "check": "results/fig_b_citations_vs_team_size.png written",
+      "ok": true
+    },
+    {
+      "check": "results/fig_c_robustness.png written",
+      "ok": true
+    },
+    {
+      "check": "results/metrics.json written",
+      "ok": true
+    },
+    {
+      "check": "results/direction_check.json written",
+      "ok": true
+    },
+    {
+      "check": "results/analysis_notes.md written",
+      "ok": true
+    },
+    {
+      "check": "results/summary_by_team_size.csv written",
+      "ok": true
+    },
+    {
+      "check": "data integrity checks pass ({})",
+      "ok": true
+    }
+  ],
+  "result": {
+    "overall_direction": "match",
+    "primary_verdicts": {
+      "H1": "match",
+      "H2": "match"
+    },
+    "flagged_for_writer": [],
+    "n_main": 730,
+    "min_bin_n": 89,
+    "need_more_data": false
+  },
+  "outputs": [
+    {
+      "path": "data/works_sample.parquet",
+      "bytes": 237235,
+      "sha256": "2c2f2f4ee2a27d7e"
+    },
+    {
+      "path": "data/works_sample.csv",
+      "bytes": 650592,
+      "sha256": "4e65bd655c9f0481"
+    },
+    {
+      "path": "results/summary_by_team_size.csv",
+      "bytes": 2171,
+      "sha256": "93b2bd79665d5eae"
+    },
+    {
+      "path": "results/fig_a_disruption_vs_team_size.png",
+      "bytes": 141369,
+      "sha256": "cfdf82a68ab8a255"
+    },
+    {
+      "path": "results/fig_b_citations_vs_team_size.png",
+      "bytes": 78622,
+      "sha256": "8977fbfa70e43811"
+    },
+    {
+      "path": "results/fig_c_robustness.png",
+      "bytes": 211147,
+      "sha256": "6e30051eda1b11fd"
+    },
+    {
+      "path": "results/metrics.json",
+      "bytes": 23109,
+      "sha256": "ac96c968d3434803"
+    },
+    {
+      "path": "results/direction_check.json",
+      "bytes": 12768,
+      "sha256": "4cd8cdd771f09785"
+    },
+    {
+      "path": "results/analysis_notes.md",
+      "bytes": 5759,
+      "sha256": "81b67cb7ebb54ff5"
+    }
+  ]
+}

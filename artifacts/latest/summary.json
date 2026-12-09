@@ -1,0 +1,13 @@
+{
+  "analyst": {
+    "overall_direction": "match",
+    "primary_verdicts": {
+      "H1": "match",
+      "H2": "match"
+    },
+    "flagged_for_writer": [],
+    "n_main": 730,
+    "min_bin_n": 89,
+    "need_more_data": false
+  }
+}

@@ -589,7 +589,7 @@ def run() -> dict:
         "integrity": integrity,
         "validation_api_vs_local": manifest.get("validation_api_vs_local", []),
         "strata": manifest["strata"],
-        "stop_reason": manifest["stop_reason"],
+        "stop_reason": (manifest.get("online_runs") or [{}])[-1].get("stop_reason", manifest["stop_reason"]),
         "online_runs": manifest.get("online_runs", []),
         "collector_config": manifest["config"],
         "bootstrap_resamples": N_BOOT,

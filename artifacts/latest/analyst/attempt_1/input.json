@@ -1,0 +1,49 @@
+{
+  "stage": "analyst",
+  "attempt": 1,
+  "prompt_file": "prompts/analyst.md",
+  "agent_backend": "replay",
+  "online": false,
+  "inputs": [
+    {
+      "path": "prompts/analyst.md",
+      "bytes": 1515,
+      "sha256": "cd2fe1e851753e34"
+    },
+    {
+      "path": "results/plan.md",
+      "bytes": 11321,
+      "sha256": "8589f92378445a33"
+    },
+    {
+      "path": "src/disruption.py",
+      "bytes": 6117,
+      "sha256": "856db4485d60b515"
+    },
+    {
+      "path": "src/analyze.py",
+      "bytes": 35414,
+      "sha256": "5c130d8c85f70e93"
+    },
+    {
+      "path": "tests/test_disruption.py",
+      "bytes": 6191,
+      "sha256": "eb2243cee93fabeb"
+    },
+    {
+      "path": "data/focal_papers.parquet",
+      "bytes": 641356,
+      "sha256": "c8552960ef7a11d3"
+    },
+    {
+      "path": "data/citers.parquet",
+      "bytes": 884868,
+      "sha256": "092a390f38a85c87"
+    },
+    {
+      "path": "data/ref_citer_counts.parquet",
+      "bytes": 15355,
+      "sha256": "05c2fc2f6d3aba3d"
+    }
+  ]
+}

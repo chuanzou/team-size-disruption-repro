@@ -168,13 +168,15 @@ CO = (43.0, 73.5)
 AN = (84.5, 136.5)
 WR = (149.0, MR)
 
-pl_cx = agent("planner", *PL, "Planner")
+pl_cx = agent("planner", *PL, "Planner",
+              ["reads paper + task", "hypotheses \u00b7 checks"])
 co_cx = agent("collector", *CO, "Collector",
               ["retry \u22642 \u00b7 backoff \u00b7", "credit budget"])
 an_cx = agent("analyst", *AN, "Analyst",
               ["disruption  D = (NF \u2212 NB) / (NF + NB + NR)",
                "team-size bins \u00b7 bootstrap 95% CI"])
-wr_cx = agent("writer", *WR, "Writer")
+wr_cx = agent("writer", *WR, "Writer",
+              ["templated report \u00b7", "numbers from metrics"])
 
 # self-loop on the Collector (retry policy), drawn on its left edge next to the label
 lx, ly, lr = CO[0] - 2.0, T2[1] - 8.9, 2.2
@@ -268,7 +270,7 @@ rbox("harness", ML, HAR[0], MR, HAR[1], GREY_F, GREY_E, lw=0.7, r=1.1)
 rich_line(W / 2, (HAR[0] + HAR[1]) / 2,
           [("Harness:", "bold"),
            ("run_pipeline.py — stage gates · ≤2 retries per stage · "
-            "every step logs inputs/outputs to artifacts/<role>/", "normal")],
+            "every attempt logs inputs/outputs to artifacts/runs/<run>/<role>/", "normal")],
           owner="harness", ha="center")
 
 wr_hx = (FIGS[1] + OUT[0]) / 2            # Writer connector runs between its two artifacts

@@ -1,0 +1,23 @@
+# Draft email to Yifang (not sent)
+
+**Subject:** Coding test submission: Project 2 (paper reproduction) and Design Test A
+
+Hi Yifang,
+
+Here is my submission for the coding test. I attempted Project 2, task T1 (reproducing Wu, Wang & Evans, Nature 2019), and Design Test Option A for the same project.
+
+- Repository: <GitHub repository link>
+- Demo video (under 5 minutes, narrated): <video link>
+- Design Test deliverable (agent workflow figure): <link to design/figure1.pdf in the repository>
+- Report: `report/report.pdf` in the repository
+
+What works. A four-role agent pipeline (Planner, Collector, Analyst, Writer) with a small harness that gates each stage, retries failures at most twice and logs every step to disk. `python src/run_pipeline.py` runs end to end on the cached data. On a stratified random sample of OpenAlex articles from 2000 to 2010, the disruption index falls and 10-year citations rise as team size grows, which is the direction the paper reports; both confidence intervals exclude zero.
+
+What is incomplete. I tested the direction of the findings, not their magnitude. Of the 1,600 sampled papers, 742 have complete citation counts, because OpenAlex allows about 1,000 list requests per day without an API key; the collector is resumable, so the sample can be extended. Only papers are covered (no patents or software). The option to re-run the Planner and Writer through the Claude Code CLI is implemented but was not tested on my machine. The README lists these points together with the main technical decisions and the limitations.
+
+Project 2 is the only coding project I attempted.
+
+Thank you for your time, and I am happy to walk through any part of it.
+
+Best regards,
+Chuan Zou
