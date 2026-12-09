@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+# raw OpenAlex API responses (large, re-creatable); compact tables in data/*.parquet are committed
+data/raw/
+# per-run harness scratch (the latest run is copied to artifacts/latest and committed)
+artifacts/runs/
+.env
