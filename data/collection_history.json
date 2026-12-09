@@ -1,0 +1,11 @@
+[
+  {
+    "finished_at": "2026-12-09T17:27:27+00:00",
+    "network_calls": 973,
+    "credits_used": 973,
+    "retries": 0,
+    "credits_left_after": 6,
+    "used_api_key": false,
+    "stop_reason": "API credit budget exhausted: 6 credits left (reserve 6); stopping cleanly"
+  }
+]

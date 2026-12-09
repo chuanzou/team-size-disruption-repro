@@ -1,0 +1,39 @@
+12:20:57 collector INFO stratum 1     population=1689875 sampled=200 dropped=0
+12:20:58 collector INFO stratum 2     population=2158491 sampled=200 dropped=0
+12:20:58 collector INFO stratum 3     population=2029880 sampled=200 dropped=0
+12:20:59 collector INFO stratum 4     population=1627922 sampled=200 dropped=0
+12:21:00 collector INFO stratum 5     population=1201899 sampled=200 dropped=0
+12:21:01 collector INFO stratum 6-10  population=2186537 sampled=200 dropped=0
+12:21:02 collector INFO stratum 11-20 population=288240 sampled=200 dropped=0
+12:21:05 collector INFO stratum 21+   population=27781 sampled=200 dropped=0
+12:22:51 collector INFO wave 0 done: citers for 196 focal papers, counts for 200 (credits left: 699)
+12:24:25 collector INFO wave 1 done: citers for 392 focal papers, counts for 400 (credits left: 450)
+12:26:09 collector INFO wave 2 done: citers for 587 focal papers, counts for 600 (credits left: 195)
+12:27:25 collector WARNING API credit budget exhausted: 6 credits left (reserve 6); stopping cleanly
+{
+  "totals": {
+    "focal_sampled": 1600,
+    "focal_complete": 742,
+    "focal_with_citers_downloaded": 782,
+    "citing_works": 32098,
+    "ref_citer_count_queries": 742
+  },
+  "stop_reason": "API credit budget exhausted: 6 credits left (reserve 6); stopping cleanly",
+  "this_run": {
+    "cache_hits": 8,
+    "network_calls": 973,
+    "credits_used": 973,
+    "retries": 0,
+    "errors": 0,
+    "credits_left": 6
+  }
+}
+team_bin  population  sampled  dropped_inconsistent  citers_downloaded  heavy  complete
+       1     1689875      200                     0                100      1        93
+       2     2158491      200                     0                 99      5        93
+       3     2029880      200                     0                 99      3        93
+       4     1627922      200                     0                 98      3        93
+       5     1201899      200                     0                100      1        93
+    6-10     2186537      200                     0                 98      2        93
+   11-20      288240      200                     0                 97      7        92
+     21+       27781      200                     0                 91     18        92

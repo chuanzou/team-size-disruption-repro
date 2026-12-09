@@ -1,0 +1,234 @@
+{
+  "created_at": "2026-12-09T17:27:27+00:00",
+  "source": "OpenAlex REST API, https://api.openalex.org/works",
+  "mode": "online",
+  "config": {
+    "year_min": 2000,
+    "year_max": 2010,
+    "window_years": 10,
+    "per_stratum": 200,
+    "seed": 42,
+    "refs_min": 5,
+    "refs_max": 100,
+    "heavy_threshold": 500,
+    "wave_size": 25,
+    "batch_size": 50,
+    "n_validation": 8
+  },
+  "strata": [
+    {
+      "team_bin": "1",
+      "filter": "publication_year:2000-2010,type:article,is_paratext:false,cited_by_count:>0,referenced_works_count:5-100,authors_count:1",
+      "population": 1689875,
+      "sampled": 200,
+      "dropped_inconsistent": 0,
+      "citers_downloaded": 100,
+      "heavy": 1,
+      "complete": 93
+    },
+    {
+      "team_bin": "2",
+      "filter": "publication_year:2000-2010,type:article,is_paratext:false,cited_by_count:>0,referenced_works_count:5-100,authors_count:2",
+      "population": 2158491,
+      "sampled": 200,
+      "dropped_inconsistent": 0,
+      "citers_downloaded": 99,
+      "heavy": 5,
+      "complete": 93
+    },
+    {
+      "team_bin": "3",
+      "filter": "publication_year:2000-2010,type:article,is_paratext:false,cited_by_count:>0,referenced_works_count:5-100,authors_count:3",
+      "population": 2029880,
+      "sampled": 200,
+      "dropped_inconsistent": 0,
+      "citers_downloaded": 99,
+      "heavy": 3,
+      "complete": 93
+    },
+    {
+      "team_bin": "4",
+      "filter": "publication_year:2000-2010,type:article,is_paratext:false,cited_by_count:>0,referenced_works_count:5-100,authors_count:4",
+      "population": 1627922,
+      "sampled": 200,
+      "dropped_inconsistent": 0,
+      "citers_downloaded": 98,
+      "heavy": 3,
+      "complete": 93
+    },
+    {
+      "team_bin": "5",
+      "filter": "publication_year:2000-2010,type:article,is_paratext:false,cited_by_count:>0,referenced_works_count:5-100,authors_count:5",
+      "population": 1201899,
+      "sampled": 200,
+      "dropped_inconsistent": 0,
+      "citers_downloaded": 100,
+      "heavy": 1,
+      "complete": 93
+    },
+    {
+      "team_bin": "6-10",
+      "filter": "publication_year:2000-2010,type:article,is_paratext:false,cited_by_count:>0,referenced_works_count:5-100,authors_count:6-10",
+      "population": 2186537,
+      "sampled": 200,
+      "dropped_inconsistent": 0,
+      "citers_downloaded": 98,
+      "heavy": 2,
+      "complete": 93
+    },
+    {
+      "team_bin": "11-20",
+      "filter": "publication_year:2000-2010,type:article,is_paratext:false,cited_by_count:>0,referenced_works_count:5-100,authors_count:11-20",
+      "population": 288240,
+      "sampled": 200,
+      "dropped_inconsistent": 0,
+      "citers_downloaded": 97,
+      "heavy": 7,
+      "complete": 92
+    },
+    {
+      "team_bin": "21+",
+      "filter": "publication_year:2000-2010,type:article,is_paratext:false,cited_by_count:>0,referenced_works_count:5-100,authors_count:>20",
+      "population": 27781,
+      "sampled": 200,
+      "dropped_inconsistent": 0,
+      "citers_downloaded": 91,
+      "heavy": 18,
+      "complete": 92
+    }
+  ],
+  "totals": {
+    "focal_sampled": 1600,
+    "focal_complete": 742,
+    "focal_with_citers_downloaded": 782,
+    "citing_works": 32098,
+    "ref_citer_count_queries": 742
+  },
+  "stop_reason": "API credit budget exhausted: 6 credits left (reserve 6); stopping cleanly",
+  "this_run": {
+    "cache_hits": 8,
+    "network_calls": 973,
+    "credits_used": 973,
+    "retries": 0,
+    "errors": 0,
+    "credits_left": 6
+  },
+  "online_runs": [
+    {
+      "finished_at": "2026-12-09T17:27:27+00:00",
+      "network_calls": 973,
+      "credits_used": 973,
+      "retries": 0,
+      "credits_left_after": 6,
+      "used_api_key": false,
+      "stop_reason": "API credit budget exhausted: 6 credits left (reserve 6); stopping cleanly"
+    }
+  ],
+  "raw_cache": {
+    "files": 990,
+    "bytes": 21150932
+  },
+  "validation_api_vs_local": [
+    {
+      "focal_id": "W2087730739",
+      "team_bin": "1",
+      "local_n_citers": 61,
+      "local_n_both": 46,
+      "api_n_citers": 61,
+      "api_n_both": 46,
+      "focal_in_ref_citer_set": 1,
+      "match": true
+    },
+    {
+      "focal_id": "W2049247600",
+      "team_bin": "2",
+      "local_n_citers": 43,
+      "local_n_both": 24,
+      "api_n_citers": 43,
+      "api_n_both": 24,
+      "focal_in_ref_citer_set": 1,
+      "match": true
+    },
+    {
+      "focal_id": "W2603273528",
+      "team_bin": "3",
+      "local_n_citers": 1,
+      "local_n_both": 1,
+      "api_n_citers": 1,
+      "api_n_both": 1,
+      "focal_in_ref_citer_set": 1,
+      "match": true
+    },
+    {
+      "focal_id": "W2071374733",
+      "team_bin": "4",
+      "local_n_citers": 48,
+      "local_n_both": 37,
+      "api_n_citers": 48,
+      "api_n_both": 37,
+      "focal_in_ref_citer_set": 1,
+      "match": true
+    },
+    {
+      "focal_id": "W1994419584",
+      "team_bin": "5",
+      "local_n_citers": 1,
+      "local_n_both": 0,
+      "api_n_citers": 1,
+      "api_n_both": 0,
+      "focal_in_ref_citer_set": 1,
+      "match": true
+    },
+    {
+      "focal_id": "W368691915",
+      "team_bin": "6-10",
+      "local_n_citers": 0,
+      "local_n_both": 0,
+      "api_n_citers": 0,
+      "api_n_both": 0,
+      "focal_in_ref_citer_set": 1,
+      "match": true
+    },
+    {
+      "focal_id": "W2065877122",
+      "team_bin": "11-20",
+      "local_n_citers": 24,
+      "local_n_both": 17,
+      "api_n_citers": 24,
+      "api_n_both": 17,
+      "focal_in_ref_citer_set": 1,
+      "match": true
+    },
+    {
+      "focal_id": "W2468656846",
+      "team_bin": "21+",
+      "local_n_citers": 21,
+      "local_n_both": 20,
+      "api_n_citers": 21,
+      "api_n_both": 20,
+      "focal_in_ref_citer_set": 1,
+      "match": true
+    }
+  ],
+  "approximations": [
+    "Focal papers restricted to 5-100 references so that the set of works citing >= 1 reference can be counted exactly with one OR-filter query.",
+    "Focal papers with more than 500 lifetime citations ('heavy') are not downloaded; their NF + NB and NB come from exact server-side count queries instead.",
+    "NR = (works in window citing >= 1 reference) - 1 (the focal paper itself) - NB.",
+    "Citation window is at year resolution: citing year in [t, t + 10].",
+    "Team size is the length of `authorships`; list responses carry at most 100 authorships, which cannot move a paper out of the 21+ bin."
+  ],
+  "files": {
+    "focal_papers.parquet": {
+      "sha256": "c8552960ef7a11d3765cea409b8658fb8a4d7efbd4d9baefc8e573dec43e950b",
+      "rows": 1600
+    },
+    "citers.parquet": {
+      "sha256": "092a390f38a85c8712c0d733655d3275f40b3a89a2a4baccf10c30b5e116f41d",
+      "rows": 32098
+    },
+    "ref_citer_counts.parquet": {
+      "sha256": "05c2fc2f6d3aba3d301d4c97dbe6a3ee02ead8ebedc7f4a7d06d3ae219381b11",
+      "rows": 742
+    }
+  }
+}
