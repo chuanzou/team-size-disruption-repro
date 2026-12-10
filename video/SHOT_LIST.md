@@ -1,7 +1,7 @@
 # Demo video shot list (hard limit 5:00)
 
 The narration column below is the caption text of `video/demo.mp4`, which `video/make_video.py` builds from
-repository files (3:09). `video/NARRATION.md` has the time codes. The recording notes that follow describe a
+repository files (3:09); the voice was recorded over it and muxed in with ffmpeg. `video/NARRATION.md` has the time codes. The recording notes that follow describe a
 live screen recording and are kept for reference.
 
 Recording setup: one terminal (font 16 pt or larger, repo root, venv activated) and one editor/preview window
