@@ -205,3 +205,54 @@ stage 'writer' failed after 3 attempt(s): GateFailure: report/report_template.md
 ```
 
 (The message names the gate check that was not satisfied.)
+
+## 6. Sample top-up after the budget reset (same day, 19:01 EST)
+
+Sections 1 to 5 are from the first build, when 742 focal papers were complete. The human then asked for the
+sample to be extended once the OpenAlex budget had reset. A wait script polled the free single-work endpoint
+and started `python src/run_pipeline.py --online`. Its first version started too early: at 16:56 one response
+carried `x-ratelimit-remaining: 1000` while the real budget was 6; the run spent one credit and stopped. The
+script was changed to require the reset time and two consecutive readings. The real run, unedited except for
+the removed result tables:
+
+```
+18:58:18 remaining=5
+18:59:48 remaining=5
+19:01:19 remaining=1000
+19:01:34 remaining=1000
+=== budget reset seen at 19:01:34 ET, starting online run ===
+19:01:34 INFO    pipeline start: stages=['planner', 'collector', 'analyst', 'writer'] agent=replay online=True run_dir=artifacts/runs/20261209_190134
+19:01:34 INFO    [planner] attempt 1/3 started (prompt: prompts/planner.md)
+19:01:34 INFO    [planner] attempt 1 ok in 0.0s: 14 gate checks passed
+19:01:34 INFO    [collector] attempt 1/3 started (prompt: prompts/collector.md)
+19:01:36 INFO    wave 0 done: citers for 196 focal papers, counts for 200 (credits left: None)
+19:01:36 INFO    wave 1 done: citers for 392 focal papers, counts for 400 (credits left: None)
+19:01:36 INFO    wave 2 done: citers for 587 focal papers, counts for 600 (credits left: None)
+19:02:02 INFO    wave 3 done: citers for 782 focal papers, counts for 800 (credits left: 937)
+19:03:46 INFO    wave 4 done: citers for 977 focal papers, counts for 1000 (credits left: 694)
+19:05:37 INFO    wave 5 done: citers for 1171 focal papers, counts for 1200 (credits left: 437)
+19:08:04 INFO    wave 6 done: citers for 1367 focal papers, counts for 1400 (credits left: 192)
+19:10:01 WARNING API credit budget exhausted: 6 credits left (reserve 6); stopping cleanly
+19:10:01 INFO    [collector] online
+19:10:01 INFO    [collector] stop reason: API credit budget exhausted: 6 credits left (reserve 6); stopping cleanly
+19:10:01 INFO    [collector] attempt 1 ok in 507.4s: 3 gate checks passed
+19:10:01 INFO    [analyst] attempt 1/3 started (prompt: prompts/analyst.md)
+19:10:02 INFO    [analyst] unit tests: 17 passed in 0.02s
+overall: match | integrity ok: True
+19:10:09 INFO    [analyst] direction check vs paper: H1=match, H2=match -> overall: match
+19:10:09 INFO    [analyst] attempt 1 ok in 7.8s: 9 gate checks passed
+19:10:09 INFO    [writer] attempt 1/3 started (prompt: prompts/writer.md)
+19:10:10 ERROR   [writer] attempt 1 FAILED after 0.5s: GateFailure: gate check not satisfied: report has 4-6 pages (has 7)
+19:10:12 INFO    [writer] attempt 2/3 started (prompt: prompts/writer.md)
+19:10:12 ERROR   [writer] attempt 2 FAILED after 0.3s: GateFailure: gate check not satisfied: report has 4-6 pages (has 7)
+19:10:16 INFO    [writer] attempt 3/3 started (prompt: prompts/writer.md)
+19:10:16 ERROR   [writer] attempt 3 FAILED after 0.3s: GateFailure: gate check not satisfied: report has 4-6 pages (has 7)
+stage 'writer' failed after 3 attempt(s): GateFailure: gate check not satisfied: report has 4-6 pages (has 7)
+=== pipeline exit=1 at 19:10:16 ET ===
+```
+
+Here the retry limit worked on a real failure, not a staged one: with twice the data the report came out one
+line over six pages, the Writer gate refused it three times, and the pipeline stopped with a non-zero exit
+code. The lead session reduced the body line spacing in `src/build_report.py` from 13.2 to 12.9 pt and
+re-ran the pipeline offline; all gates passed. A second independent audit of the enlarged data followed
+(addendum in `results/analyst_review.md`).

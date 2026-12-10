@@ -2,7 +2,7 @@
   "stage": "analyst",
   "attempt": 1,
   "status": "ok",
-  "seconds": 6.0,
+  "seconds": 7.6,
   "error": null,
   "gate": [
     {
@@ -49,55 +49,55 @@
       "H2": "match"
     },
     "flagged_for_writer": [],
-    "n_main": 730,
-    "min_bin_n": 89,
+    "n_main": 1506,
+    "min_bin_n": 183,
     "need_more_data": false
   },
   "outputs": [
     {
       "path": "data/works_sample.parquet",
-      "bytes": 237546,
-      "sha256": "880c300538e05242"
+      "bytes": 271583,
+      "sha256": "de9b58f4af5ac878"
     },
     {
       "path": "data/works_sample.csv",
-      "bytes": 666556,
-      "sha256": "045e6ec49e8b302c"
+      "bytes": 808815,
+      "sha256": "4ca472fb93a6b032"
     },
     {
       "path": "results/summary_by_team_size.csv",
-      "bytes": 2311,
-      "sha256": "529bfd028b6377ad"
+      "bytes": 2289,
+      "sha256": "d2942748dc59423a"
     },
     {
       "path": "results/fig_a_disruption_vs_team_size.png",
-      "bytes": 141501,
-      "sha256": "7397d44cf1f2c8c1"
+      "bytes": 130416,
+      "sha256": "fdbdab2f40ec60f0"
     },
     {
       "path": "results/fig_b_citations_vs_team_size.png",
-      "bytes": 73810,
-      "sha256": "37932f96d85be3dd"
+      "bytes": 72699,
+      "sha256": "0003f974f24d4673"
     },
     {
       "path": "results/fig_c_robustness.png",
-      "bytes": 224268,
-      "sha256": "583df817916eb0aa"
+      "bytes": 226498,
+      "sha256": "10c9baabfc01c728"
     },
     {
       "path": "results/metrics.json",
-      "bytes": 24243,
-      "sha256": "709af70704af0aca"
+      "bytes": 24824,
+      "sha256": "d386cd1b6d9b3a3d"
     },
     {
       "path": "results/direction_check.json",
-      "bytes": 13618,
-      "sha256": "93f07d4af9388c77"
+      "bytes": 13610,
+      "sha256": "5b68fc798c2647ee"
     },
     {
       "path": "results/analysis_notes.md",
-      "bytes": 6931,
-      "sha256": "7d0983eaf7b305dc"
+      "bytes": 6840,
+      "sha256": "44c7dab79e84e5c7"
     }
   ]
 }

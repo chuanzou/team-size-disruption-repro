@@ -37,25 +37,25 @@
   "result": {
     "mode": "replay",
     "pages": 6,
-    "markdown_chars": 22465,
+    "markdown_chars": 22520,
     "pdf": "/Users/zouchuan/Desktop/FSU/report/report.pdf",
     "readme_results_block": true
   },
   "outputs": [
     {
       "path": "report/report.md",
-      "bytes": 22511,
-      "sha256": "08d97797fddcec56"
+      "bytes": 22566,
+      "sha256": "2f58925b9b0f80e6"
     },
     {
       "path": "report/report.pdf",
-      "bytes": 564813,
-      "sha256": "7cab123d1b040891"
+      "bytes": 551236,
+      "sha256": "49f73a9ecabc0553"
     },
     {
       "path": "README.md",
-      "bytes": 18343,
-      "sha256": "56a03eab0ebf914d"
+      "bytes": 19104,
+      "sha256": "222856ce92ca8902"
     }
   ]
 }

@@ -13,7 +13,7 @@ Here is my submission for the coding test. I attempted Project 2, task T1 (repro
 
 What works. A four-role agent pipeline (Planner, Collector, Analyst, Writer) with a small harness that gates each stage, retries failures at most twice and logs every step to disk. `python src/run_pipeline.py` runs end to end on the cached data. On a stratified random sample of OpenAlex articles from 2000 to 2010, the disruption index falls and 10-year citations rise as team size grows, which is the direction the paper reports; both confidence intervals exclude zero.
 
-What is incomplete. I tested the direction of the findings, not their magnitude. Of the 1,600 sampled papers, 742 have complete citation counts, because OpenAlex allows about 1,000 list requests per day without an API key; the collector is resumable, so the sample can be extended. Only papers are covered (no patents or software). The option to re-run the Planner and Writer through the Claude Code CLI is implemented but was not tested on my machine. The README lists these points together with the main technical decisions and the limitations.
+What is incomplete. I tested the direction of the findings, not their magnitude. Of the 1,600 sampled papers, 1,535 have complete citation counts; OpenAlex allows about 1,000 list requests per day without an API key, so the collection took two daily budgets and the last 65 papers are missing (the collector is resumable). Only papers are covered (no patents or software). The option to re-run the Planner and Writer through the Claude Code CLI is implemented but was not tested on my machine. The README lists these points together with the main technical decisions and the limitations.
 
 Project 2 is the only coding project I attempted.
 

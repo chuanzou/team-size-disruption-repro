@@ -12,23 +12,23 @@
     },
     {
       "path": "report/report_template.md",
-      "bytes": 18593,
-      "sha256": "387238f795d17bf5"
+      "bytes": 18606,
+      "sha256": "85d861b03b512753"
     },
     {
       "path": "results/metrics.json",
-      "bytes": 24243,
-      "sha256": "709af70704af0aca"
+      "bytes": 24824,
+      "sha256": "d386cd1b6d9b3a3d"
     },
     {
       "path": "results/analysis_notes.md",
-      "bytes": 6931,
-      "sha256": "7d0983eaf7b305dc"
+      "bytes": 6840,
+      "sha256": "44c7dab79e84e5c7"
     },
     {
       "path": "src/build_report.py",
-      "bytes": 21252,
-      "sha256": "fb728dbb89c0aea4"
+      "bytes": 21254,
+      "sha256": "7520405eb0ee1525"
     }
   ]
 }

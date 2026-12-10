@@ -7,5 +7,23 @@
     "credits_left_after": 6,
     "used_api_key": false,
     "stop_reason": "API credit budget exhausted: 6 credits left (reserve 6); stopping cleanly"
+  },
+  {
+    "finished_at": "2026-12-09T21:57:01+00:00",
+    "network_calls": 1,
+    "credits_used": 1,
+    "retries": 0,
+    "credits_left_after": 5,
+    "used_api_key": false,
+    "stop_reason": "API credit budget exhausted: 5 credits left (reserve 6); stopping cleanly"
+  },
+  {
+    "finished_at": "2026-12-10T00:10:01+00:00",
+    "network_calls": 994,
+    "credits_used": 994,
+    "retries": 0,
+    "credits_left_after": 6,
+    "used_api_key": false,
+    "stop_reason": "API credit budget exhausted: 6 credits left (reserve 6); stopping cleanly"
   }
 ]

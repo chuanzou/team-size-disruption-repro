@@ -32,18 +32,18 @@
     },
     {
       "path": "data/focal_papers.parquet",
-      "bytes": 641356,
-      "sha256": "c8552960ef7a11d3"
+      "bytes": 641342,
+      "sha256": "14e986b8b271e43c"
     },
     {
       "path": "data/citers.parquet",
-      "bytes": 884868,
-      "sha256": "092a390f38a85c87"
+      "bytes": 1584154,
+      "sha256": "d3e9b98296ea4e08"
     },
     {
       "path": "data/ref_citer_counts.parquet",
-      "bytes": 15355,
-      "sha256": "05c2fc2f6d3aba3d"
+      "bytes": 28034,
+      "sha256": "0e43f887cf0462b5"
     }
   ]
 }

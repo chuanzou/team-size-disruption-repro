@@ -219,7 +219,7 @@ def build_pdf(md_text: str, out_path: Path) -> int:
 
     ink = colors.HexColor("#222222")
     grey = colors.HexColor("#666666")
-    body = ParagraphStyle("body", fontName="DejaVu", fontSize=9.2, leading=13.2, textColor=ink, alignment=TA_JUSTIFY, spaceAfter=5)
+    body = ParagraphStyle("body", fontName="DejaVu", fontSize=9.2, leading=12.9, textColor=ink, alignment=TA_JUSTIFY, spaceAfter=4.5)
     styles = {
         "body": body,
         "title": ParagraphStyle("title", parent=body, fontName="DejaVu-Bold", fontSize=16, leading=20, alignment=0, spaceAfter=4),

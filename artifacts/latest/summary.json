@@ -16,14 +16,14 @@
     "mode": "offline replay from data/raw",
     "totals": {
       "focal_sampled": 1600,
-      "focal_complete": 742,
-      "focal_with_citers_downloaded": 782,
-      "citing_works": 32098,
-      "ref_citer_count_queries": 742
+      "focal_complete": 1535,
+      "focal_with_citers_downloaded": 1560,
+      "citing_works": 60425,
+      "ref_citer_count_queries": 1535
     },
     "stop_reason": "offline replay reached the end of the cached data (run with --online to extend)",
     "this_run": {
-      "cache_hits": 981,
+      "cache_hits": 1976,
       "network_calls": 0,
       "credits_used": 0,
       "retries": 0,
@@ -31,14 +31,14 @@
       "credits_left": null
     },
     "per_stratum_complete": {
-      "1": 93,
-      "2": 93,
-      "3": 93,
-      "4": 93,
-      "5": 93,
-      "6-10": 93,
-      "11-20": 92,
-      "21+": 92
+      "1": 192,
+      "2": 192,
+      "3": 192,
+      "4": 192,
+      "5": 192,
+      "6-10": 192,
+      "11-20": 192,
+      "21+": 191
     }
   },
   "analyst": {
@@ -48,14 +48,14 @@
       "H2": "match"
     },
     "flagged_for_writer": [],
-    "n_main": 730,
-    "min_bin_n": 89,
+    "n_main": 1506,
+    "min_bin_n": 183,
     "need_more_data": false
   },
   "writer": {
     "mode": "replay",
     "pages": 6,
-    "markdown_chars": 22465,
+    "markdown_chars": 22520,
     "pdf": "/Users/zouchuan/Desktop/FSU/report/report.pdf",
     "readme_results_block": true
   }

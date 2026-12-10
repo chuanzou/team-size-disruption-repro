@@ -19,25 +19,25 @@ with the paper.
 ![Mean disruption percentile and raw disruption index by team size](results/fig_a_disruption_vs_team_size.png)
 
 <!-- results:start -->
-*This block is rewritten by the Writer stage from `results/metrics.json`. Current data: 742 of 1,600 sampled focal papers have complete counts; 730 enter the disruption analysis.*
+*This block is rewritten by the Writer stage from `results/metrics.json`. Current data: 1,535 of 1,600 sampled focal papers have complete counts; 1,506 enter the disruption analysis.*
 
 | Team size | n | Mean DP [95% CI] | Mean D | D > 0 | n (cit.) | Median c10 | Mean c10 [95% CI] |
 |---|---|---|---|---|---|---|---|
-| 1 | 89 | 58.3 [52.0, 63.9] | -0.0022 | 38% | 93 | 14 | 23.6 [17.9, 30.5] |
-| 2 | 91 | 55.6 [50.0, 61.2] | -0.0021 | 27% | 93 | 14 | 37.7 [20.8, 63.2] |
-| 3 | 90 | 50.9 [45.1, 56.8] | -0.0036 | 21% | 93 | 15 | 28.9 [20.2, 40.5] |
-| 4 | 93 | 49.7 [44.0, 55.3] | -0.0018 | 22% | 93 | 22 | 35.1 [26.9, 44.8] |
-| 5 | 91 | 46.2 [40.2, 52.1] | -0.0072 | 20% | 93 | 21 | 36.5 [28.1, 45.6] |
-| 6-10 | 92 | 40.9 [35.1, 46.7] | -0.0079 | 16% | 93 | 23 | 50.5 [34.8, 71.3] |
-| 11-20 | 92 | 44.0 [39.1, 49.2] | -0.0055 | 13% | 92 | 40 | 66.4 [48.9, 87.7] |
-| 21+ | 92 | 34.6 [29.4, 39.9] | -0.0098 | 8% | 92 | 36 | 122.5 [79.8, 175.3] |
+| 1 | 183 | 57.9 [53.9, 61.9] | -0.0025 | 37% | 192 | 11 | 23.2 [18.3, 29.1] |
+| 2 | 186 | 54.4 [50.4, 58.6] | 0.0013 | 28% | 192 | 13 | 36.0 [25.3, 49.8] |
+| 3 | 189 | 49.4 [45.1, 53.7] | -0.0039 | 22% | 192 | 15 | 28.8 [22.2, 36.3] |
+| 4 | 187 | 50.0 [46.0, 54.1] | -0.0025 | 26% | 192 | 17 | 35.4 [27.7, 44.8] |
+| 5 | 188 | 46.1 [41.8, 50.2] | -0.0053 | 22% | 192 | 22 | 37.0 [31.3, 43.7] |
+| 6-10 | 191 | 43.8 [39.9, 47.7] | -0.0063 | 17% | 192 | 22 | 42.3 [33.2, 52.9] |
+| 11-20 | 191 | 42.3 [38.7, 45.9] | -0.0068 | 13% | 192 | 37 | 77.9 [57.6, 104.0] |
+| 21+ | 191 | 35.8 [32.2, 39.4] | -0.0090 | 11% | 191 | 41 | 131.9 [95.2, 173.5] |
 
 DP = disruption percentile (population-weighted), D = raw disruption index, c10 = citations within 10 years.
 
 Headline tests (population-weighted regression on log2 team size, bootstrap 95% CI):
 
-- **H1, disruption falls with team size:** -6.05 percentile points per doubling of team size [-8.27, -3.76], n = 730. Verdict: match. With 10-year citations held fixed: -3.80 [-5.73, -1.69] (match); with references, year, domain and citations all held fixed: -2.55 [-4.94, -0.22] (match).
-- **H2, citations rise with team size:** +0.251 in log(1 + c10) per doubling [+0.152, +0.357], n = 742. Verdict: match.
+- **H1, disruption falls with team size:** -5.22 percentile points per doubling of team size [-6.78, -3.65], n = 1506. Verdict: match. With 10-year citations held fixed: -3.28 [-4.78, -1.72] (match); with references, year, domain and citations all held fixed: -2.00 [-3.65, -0.32] (match).
+- **H2, citations rise with team size:** +0.250 in log(1 + c10) per doubling [+0.181, +0.321], n = 1535. Verdict: match.
 - **Overall:** Both headline trends of the paper are reproduced in direction: disruption falls and citations rise as teams get larger.
 <!-- results:end -->
 
@@ -73,7 +73,7 @@ rewrites `data/works_sample.*`, everything in `results/`, `report/report.md` and
 log and the per-stage inputs and outputs go to `artifacts/runs/<timestamp>/` and are mirrored to
 `artifacts/latest/`.
 
-`data/raw/` (the raw API responses, 21 MB) is not in git. On a fresh clone the Collector stage therefore
+`data/raw/` (the raw API responses, 39 MB) is not in git. On a fresh clone the Collector stage therefore
 verifies the committed tables in `data/` against the hashes in `data/manifest.json` and uses them; with
 `data/raw/` present it replays the cached responses and rebuilds the same tables byte for byte.
 
@@ -96,7 +96,8 @@ Single stages can be run on their own: `python src/collect_openalex.py`, `python
 - Disruption index module `src/disruption.py` with 17 unit tests on a hand-made citation graph, including a
   test that the graph-based and the count-based computation agree.
 - Collector with on-disk cache, retry with exponential backoff, rate limiting, credit-budget tracking and a
-  clean stop; resumable. 1,600 focal papers sampled, 742 with complete counts, 32,098 citing works stored.
+  clean stop; resumable across days. 1,600 focal papers sampled, 1,535 with complete counts (191–192 per
+  team-size bin), 60,425 citing works stored.
 - Validation of the two computation paths: for 8 of 8 test papers the locally computed NF + NB and NB equal
   the server-side counts, and the focal paper is found in its own reference-citer set in 8 of 8 cases.
 - Analysis following the Planner's acceptance checks: binned means with bootstrap 95% CIs, population-weighted
@@ -104,17 +105,21 @@ Single stages can be run on their own: `python src/collect_openalex.py`, `python
 - Independent review by a separate agent (`results/analyst_review.md`): it reproduced both headline slopes
   from the per-paper table with its own code and recomputed NF/NB from the raw cache with full reference lists
   (0 mismatches in 782 papers). Its findings were applied: population weights in the H3 comparison, weight
-  denominators, a citation-controlled slope, exclusion of self-records among citers.
+  denominators, a citation-controlled slope, exclusion of self-records among citers. A second audit by another
+  subagent after the sample top-up repeated the recomputation on all data (0 mismatches in 1,560 papers for
+  NF/NB, 0 in 1,535 for NR and D) and reproduced both slopes; see the addendum in the same file.
 - Report PDF generated from a template in which every number is a placeholder filled from
   `results/metrics.json`; the build fails on an unknown placeholder.
 - Design figure (`design/figure1.pdf`, `.png`, source `design/make_figure1.py`).
 
 ## What is incomplete
 
-- **Sample size.** 742 of the 1,600 sampled focal papers have complete counts (92–93 per team-size bin); the
-  build spec asked for 1,000–2,000. The cause is the OpenAlex budget without an API key (about 1,000 list
-  requests per day); the online run used 973 credits and stopped at the reserve. `--online` resumes the
-  collection on a later day or with a key. All results in this repository are for the 742 papers.
+- **65 of the 1,600 sampled papers are not complete.** 1,535 have complete counts, which is inside the
+  1,000–2,000 the build spec asked for, but it took two daily OpenAlex budgets without an API key (973 requests
+  on the first, 994 after the reset at 00:00 UTC); the second run stopped at the reserve with eight papers per
+  bin left. The first version of this repository reported 742 papers; the direction verdicts for H1 and H2 were
+  the same then (H1 slope −6.05 then, −5.22 now; the second audit traces the change to sampling noise in the
+  6–10 bin). `--online` finishes the collection on a later day or with a key.
 - **Scope.** Papers only (no patents, no software); 2000–2010 only; direction of the findings only.
   Not attempted: the paper's within-author analysis, reference age and popularity, citation delay.
 - **`--agent claude` is untested.** The harness can call the Claude Code CLI (`claude -p`) to regenerate the
@@ -189,8 +194,8 @@ How the agents were actually used, stated plainly:
 - The **Planner** and **Writer** text artifacts were written by Claude Code subagents working from the role
   prompts. The Planner read the Nature preview page and the arXiv preprint (the Nature full text is
   paywalled) and marked what it could not verify. The Writer's file write was refused by the subagent
-  sandbox, so it returned the template as text and the lead session saved it verbatim, then edited two
-  sentences (the Table 1 legend and the API-budget sentence).
+  sandbox, so it returned the template as text and the lead session saved it verbatim, then edited three
+  sentences (the Table 1 legend, the API-budget sentence and, after the top-up, the sentence on the review).
 - The **Collector** and **Analyst** code was written and run by the lead Claude Code session acting in those
   roles, not by separate subagents: with about 1,000 API requests available for the day, exploratory
   agent-written API calls were not affordable. A separate Claude Code subagent then audited the analysis
@@ -219,7 +224,7 @@ tests/                  unit tests for the disruption index
 data/
   raw/                  cached API responses (gitignored)
   focal_papers.parquet  1,600 sampled focal papers with their reference lists
-  citers.parquet        32,098 citing works (id, year, relevant references)
+  citers.parquet        60,425 citing works (id, year, relevant references)
   ref_citer_counts.parquet  server-side counts used for NR
   works_sample.parquet / .csv   one row per focal paper: NF, NB, NR, D, team size, citations
   manifest.json         queries, strata, validation, request and credit usage, file hashes
@@ -234,7 +239,7 @@ EMAIL_DRAFT.md          draft of the submission email
 
 ## Limitations
 
-- **Small sample.** About 90 papers per bin. Sub-group results (single domains, citation terciles) are
+- **Small sample.** About 190 papers per bin. Sub-group results (single domains, citation terciles) are
   noisy; two of four domains have the expected sign but are not statistically resolved. 36 checks are judged
   at the 95% level without a multiplicity adjustment, so verdicts whose interval ends near zero are fragile.
 - **The disruption trend partly runs through citation volume.** Most papers have D < 0, and for those, more
@@ -248,18 +253,19 @@ EMAIL_DRAFT.md          draft of the submission email
 - **Subset bias.** Only articles with 5–100 references and at least one citation, 2000–2010. Papers with
   very short or very long reference lists are excluded, and reference count is itself related to D.
 - **OpenAlex coverage.** OpenAlex indexes more citing works than Web of Science, which inflates NR and pushes
-  raw D towards zero (mean D is about −0.005 here). This is why the percentile is the headline measure. The
+  raw D towards zero (the weighted mean D is about −0.003 here). This is why the percentile is the headline measure. The
   percentile is computed inside this sample, so its values are not comparable with the paper's.
 - **Window.** Year resolution; a work published earlier in the same year as the focal paper counts as "later".
 - **Team size** is the number of authorships; bins instead of single sizes above five authors. The API
-  truncates author lists at 100 in list responses (17 analysed papers), so the 21+ bin should be read only as
+  truncates author lists at 100 in list responses (27 analysed papers), so the 21+ bin should be read only as
   "more than 20 authors".
 - **Association, not causation.** No within-author comparison and no control for journal or sub-field.
 - **Agent provenance.** As described above, two of the four roles were carried out by the lead session.
 
 ## Time spent (wall clock of the agent build session, 9 Dec 2026)
 
-The build took about 40 minutes of wall-clock time from the first probe to the final end-to-end run. Stages
+The first build took about 40 minutes of wall-clock time from the first probe to the final end-to-end run;
+the sample top-up after the API budget reset the same evening is the last row. Stages
 overlapped, because subagents worked in the background while the lead session wrote code.
 
 | Stage | Approximate time |
@@ -273,5 +279,6 @@ overlapped, because subagents worked in the background while the lead session wr
 | Report: Writer subagent (15 min in the background), saving and layout fixes (C6) | 8 min of lead time |
 | Design figure (subagent, 14 min in the background) and touch-up (C8) | 2 min of lead time |
 | README, shot list, email draft, transcript, build log (C7, C9) | 8 min |
+| Sample top-up after the budget reset: 8.5 min of API calls, second audit (3 min), updated documents | 20 min |
 
 Recording the demo video is not included.

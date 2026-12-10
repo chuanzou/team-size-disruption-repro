@@ -1,5 +1,5 @@
 {
-  "created_at": "2026-12-09T17:47:43+00:00",
+  "created_at": "2026-12-10T00:15:35+00:00",
   "source": "OpenAlex REST API, https://api.openalex.org/works",
   "mode": "offline replay from data/raw",
   "config": {
@@ -22,9 +22,9 @@
       "population": 1689875,
       "sampled": 200,
       "dropped_inconsistent": 0,
-      "citers_downloaded": 100,
+      "citers_downloaded": 199,
       "heavy": 1,
-      "complete": 93
+      "complete": 192
     },
     {
       "team_bin": "2",
@@ -32,9 +32,9 @@
       "population": 2158491,
       "sampled": 200,
       "dropped_inconsistent": 0,
-      "citers_downloaded": 99,
+      "citers_downloaded": 195,
       "heavy": 5,
-      "complete": 93
+      "complete": 192
     },
     {
       "team_bin": "3",
@@ -42,9 +42,9 @@
       "population": 2029880,
       "sampled": 200,
       "dropped_inconsistent": 0,
-      "citers_downloaded": 99,
+      "citers_downloaded": 197,
       "heavy": 3,
-      "complete": 93
+      "complete": 192
     },
     {
       "team_bin": "4",
@@ -52,9 +52,9 @@
       "population": 1627922,
       "sampled": 200,
       "dropped_inconsistent": 0,
-      "citers_downloaded": 98,
+      "citers_downloaded": 197,
       "heavy": 3,
-      "complete": 93
+      "complete": 192
     },
     {
       "team_bin": "5",
@@ -62,9 +62,9 @@
       "population": 1201899,
       "sampled": 200,
       "dropped_inconsistent": 0,
-      "citers_downloaded": 100,
+      "citers_downloaded": 199,
       "heavy": 1,
-      "complete": 93
+      "complete": 192
     },
     {
       "team_bin": "6-10",
@@ -72,9 +72,9 @@
       "population": 2186537,
       "sampled": 200,
       "dropped_inconsistent": 0,
-      "citers_downloaded": 98,
+      "citers_downloaded": 198,
       "heavy": 2,
-      "complete": 93
+      "complete": 192
     },
     {
       "team_bin": "11-20",
@@ -82,9 +82,9 @@
       "population": 288240,
       "sampled": 200,
       "dropped_inconsistent": 0,
-      "citers_downloaded": 97,
+      "citers_downloaded": 193,
       "heavy": 7,
-      "complete": 92
+      "complete": 192
     },
     {
       "team_bin": "21+",
@@ -92,21 +92,21 @@
       "population": 27781,
       "sampled": 200,
       "dropped_inconsistent": 0,
-      "citers_downloaded": 91,
+      "citers_downloaded": 182,
       "heavy": 18,
-      "complete": 92
+      "complete": 191
     }
   ],
   "totals": {
     "focal_sampled": 1600,
-    "focal_complete": 742,
-    "focal_with_citers_downloaded": 782,
-    "citing_works": 32098,
-    "ref_citer_count_queries": 742
+    "focal_complete": 1535,
+    "focal_with_citers_downloaded": 1560,
+    "citing_works": 60425,
+    "ref_citer_count_queries": 1535
   },
   "stop_reason": "offline replay reached the end of the cached data (run with --online to extend)",
   "this_run": {
-    "cache_hits": 981,
+    "cache_hits": 1976,
     "network_calls": 0,
     "credits_used": 0,
     "retries": 0,
@@ -122,11 +122,29 @@
       "credits_left_after": 6,
       "used_api_key": false,
       "stop_reason": "API credit budget exhausted: 6 credits left (reserve 6); stopping cleanly"
+    },
+    {
+      "finished_at": "2026-12-09T21:57:01+00:00",
+      "network_calls": 1,
+      "credits_used": 1,
+      "retries": 0,
+      "credits_left_after": 5,
+      "used_api_key": false,
+      "stop_reason": "API credit budget exhausted: 5 credits left (reserve 6); stopping cleanly"
+    },
+    {
+      "finished_at": "2026-12-10T00:10:01+00:00",
+      "network_calls": 994,
+      "credits_used": 994,
+      "retries": 0,
+      "credits_left_after": 6,
+      "used_api_key": false,
+      "stop_reason": "API credit budget exhausted: 6 credits left (reserve 6); stopping cleanly"
     }
   ],
   "raw_cache": {
-    "files": 990,
-    "bytes": 21150932
+    "files": 1985,
+    "bytes": 35858489
   },
   "validation_api_vs_local": [
     {
@@ -219,16 +237,16 @@
   ],
   "files": {
     "focal_papers.parquet": {
-      "sha256": "c8552960ef7a11d3765cea409b8658fb8a4d7efbd4d9baefc8e573dec43e950b",
+      "sha256": "14e986b8b271e43c91832d048ee3627aba90cd6cd2762b1bce9ac74cf10beaf0",
       "rows": 1600
     },
     "citers.parquet": {
-      "sha256": "092a390f38a85c8712c0d733655d3275f40b3a89a2a4baccf10c30b5e116f41d",
-      "rows": 32098
+      "sha256": "d3e9b98296ea4e08f8470bb366c64ca2b2e10b3d99c3339ab36bfc91895cc8c3",
+      "rows": 60425
     },
     "ref_citer_counts.parquet": {
-      "sha256": "05c2fc2f6d3aba3d301d4c97dbe6a3ee02ead8ebedc7f4a7d06d3ae219381b11",
-      "rows": 742
+      "sha256": "0e43f887cf0462b55d338cea5a47c7011ad4e68801ac3e51e74d6cc71da0d5f2",
+      "rows": 1535
     }
   }
 }

@@ -38,9 +38,20 @@ Times are US Eastern (EST), 9 Dec 2026, taken from file and log timestamps. One 
   block is rewritten by the Writer stage). C9 done: `video/SHOT_LIST.md`, `EMAIL_DRAFT.md`.
 - 15:27 Commit author name corrected (it carried a pasted shell line from the global git config); repository
   published at https://github.com/chuanzou/team-size-disruption-repro and the links added to `EMAIL_DRAFT.md`.
+- 16:57 A wait script for the budget reset started the online run early: one free lookup returned the header
+  `x-ratelimit-remaining: 1000` while the real budget was 6. Cost: 1 credit, one more complete paper (743).
+  Nothing committed. The script now also requires the reset time and two consecutive readings.
+- 19:01-19:10 Top-up after the reset at 00:00 UTC: 994 requests, no retries or errors, clean stop at the reserve.
+  1,535 of 1,600 papers complete (191-192 per stratum), 60,425 citing works. Collector and Analyst gates passed;
+  H1 -5.22 [-6.78, -3.65], H2 +0.250 [+0.181, +0.321], overall verdict unchanged (match). H3 (top 10% of D) is
+  now resolved.
+- 19:10 The Writer gate failed three times: the report had grown to 7 pages (one line over). The harness stopped
+  as designed. Body line spacing reduced from 13.2 to 12.9 pt; the report is 6 pages again.
+- 19:11-19:20 Second independent audit on the enlarged data (addendum in `results/analyst_review.md`); fixed
+  numbers in the README, shot list and email draft updated; fresh-clone acceptance run repeated.
 
 ## Not done
 
-- Top-up of the sample to all 1,600 papers (needs a second day of keyless budget or a free API key).
+- The last 65 of the 1,600 sampled papers (needs a third daily budget or a free API key).
 - A live run of `--agent claude` (no Claude Code CLI on the build machine).
 - The demo video itself (to be recorded by the candidate from `video/SHOT_LIST.md`).

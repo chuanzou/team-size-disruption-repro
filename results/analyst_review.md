@@ -117,3 +117,47 @@ bootstraps hold subgroup sizes fixed; both effects are small.
 - **Bins, categories, NaN.** Team size agrees with the stratum for all 1,600 papers; no duplicate focal ids; bin
   order fixed by `BIN_ORDER`; one paper without a domain kept as "Unknown"; no rows lost between the complete set
   (742) and the analysis sets (730 / 742). Unit tests: 16 of 16 pass.
+
+---
+
+## Addendum: second audit after the sample top-up (9 Dec 2026, about 19:12–19:15 EST)
+
+Everything above refers to the first build (742 complete papers, n_main = 730). After the OpenAlex budget reset
+the collector completed 1,535 of the 1,600 sampled papers. A second, separate Claude Code subagent re-audited
+the enlarged data: offline, read-only, with its own code, without re-running `analyze.py`. Its report is
+condensed below; numbers are as it returned them.
+
+**Overall: all five items pass. Nothing found that changes the H1 or H2 direction verdict.**
+
+1. **NF/NB from the raw cache: pass.** Recomputed from the raw pages with full reference lists, window
+   [t, t+10] and self-exclusion: 0 mismatches of 1,560 downloaded focal papers; from `citers.parquet`: 0 of
+   1,560. All 32 download batches have distinct ids equal to the server-side count and a complete page set;
+   60,425 distinct citers in the raw cache equal the `citers.parquet` id set. (1,560 downloaded versus 1,535
+   complete: the last wave's citers were downloaded but its count queries stopped at the budget; those 25
+   papers have no U and are not analysed.)
+2. **NR and D: pass.** Cached count equals the stored U in 1,535 of 1,535; NR = U − 1 − NB and D: 0 mismatches
+   of 1,535. No negative or clipped NR (minimum 11). Server-count route: 40 papers, all above 500 lifetime
+   citations, stored counts equal the cached counts in 40 of 40, c10 ≤ lifetime citations in all; by bin
+   1/5/3/3/1/2/7/18.
+3. **Sample integrity: pass.** The complete set is an exact rank prefix in all 8 strata (192 of 200 complete
+   in seven strata, 191 in 21+; no gaps). No failed download checks. Team-size bin equals stratum for 1,600 of
+   1,600; no duplicate focal ids. The sample order matches the cached sample responses (seed 42).
+4. **Headline slopes and weights: pass.** Column `w` equals N_h / n_complete,h exactly. Own weighted mid-rank
+   versus column DP: maximum difference 8e-13. H1: −5.2153 (metrics.json −5.21535); H2: +0.2497
+   (metrics.json +0.24973). Own heteroskedasticity-robust intervals [−6.77, −3.66] and [+0.181, +0.319],
+   against bootstrap [−6.78, −3.65] and [+0.181, +0.321].
+5. **New half versus old half: pass, with one thing to be aware of.** The first 742 papers alone still give
+   the earlier numbers (H1 −6.054, H2 +0.2513), so the old data are unchanged. Counts, routes and citation
+   ratios are alike in both halves (server route 2.0% versus 3.2%, Fisher p = 0.20; median c10 21 versus 19).
+   The H1 slope is smaller in the new half: −4.46 [−6.57, −2.34] against −6.05 [−8.33, −3.78] (difference
+   z = −1.01, not resolved); H2 is +0.248 against +0.251. Sign and resolution hold in each half separately.
+   The shift sits in the 6–10 bin (mean DP 39.1 old, 48.0 new, Mann-Whitney p = 0.015; all other bins
+   p ≥ 0.22), one nominal hit in eight bins and consistent with sampling noise; no data-quality cause found.
+   This is why the pooled H1 slope moved from −6.05 to −5.22.
+
+**Not checked in the second audit:** the bootstrap intervals themselves (compared only with the robust
+intervals above); all checks other than the two "All papers" rows (controls, H3–H7, subgroups, S1–S4);
+figures, tables and the report text against the new numbers; unit tests; the 8 validation papers, which still
+come only from the first run, none from the new half; whether the server-side counts for the 25 new
+highly cited papers are right in themselves (only internal consistency can be checked offline); the 27
+papers with author lists truncated at 100.
