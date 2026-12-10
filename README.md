@@ -128,7 +128,8 @@ Single stages can be run on their own: `python src/collect_openalex.py`, `python
 - **The Collector and Analyst code was not written by separate subagents.** See "Agent design" below.
 - **Plan figures 3–7** (extremes, citation terciles, domains, periods, D without NR) are condensed into one
   forest plot and table columns instead of one figure each.
-- No demo video is in the repository; `video/SHOT_LIST.md` is the script for recording it.
+- **The demo video has captions but no voice narration.** `video/demo.mp4` (3 min) is generated from
+  repository files by `video/make_video.py`; the captions are the narration text of `video/SHOT_LIST.md`.
 
 ## Main technical decisions
 

@@ -54,4 +54,5 @@ Times are US Eastern (EST), 9 Dec 2026, taken from file and log timestamps. One 
 
 - The last 65 of the 1,600 sampled papers (needs a third daily budget or a free API key).
 - A live run of `--agent claude` (no Claude Code CLI on the build machine).
-- The demo video itself (to be recorded by the candidate from `video/SHOT_LIST.md`).
+- Voice narration for the demo video. `video/demo.mp4` (generated 21:50 by `video/make_video.py` from repository
+  files, captions from `video/SHOT_LIST.md`) is silent.

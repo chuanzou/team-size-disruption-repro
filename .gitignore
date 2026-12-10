@@ -8,3 +8,8 @@ data/raw/
 # per-run harness scratch (the latest run is copied to artifacts/latest and committed)
 artifacts/runs/
 .env
+
+# demo video build scratch and the silent draft
+video/build/
+video/demo_silent.mp4
+video/NARRATION_zh.md

@@ -7,7 +7,7 @@ Hi Yifang,
 Here is my submission for the coding test. I attempted Project 2, task T1 (reproducing Wu, Wang & Evans, Nature 2019), and Design Test Option A for the same project.
 
 - Repository: https://github.com/chuanzou/team-size-disruption-repro
-- Demo video (under 5 minutes, narrated): <video link>
+- Demo video (3 minutes, with captions; no voice narration): https://github.com/chuanzou/team-size-disruption-repro/blob/main/video/demo.mp4
 - Design Test deliverable (agent workflow figure): https://github.com/chuanzou/team-size-disruption-repro/blob/main/design/figure1.pdf (PNG: https://github.com/chuanzou/team-size-disruption-repro/blob/main/design/figure1.png)
 - Report: https://github.com/chuanzou/team-size-disruption-repro/blob/main/report/report.pdf
 
